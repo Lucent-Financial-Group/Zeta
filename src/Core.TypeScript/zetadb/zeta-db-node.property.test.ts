@@ -16,7 +16,7 @@
  */
 
 import { describe, expect, test } from "bun:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import {
   createInMemoryZetaDbImagePort,
   encodeZetaDbImage,
@@ -484,7 +484,7 @@ describe("PERM-A generator coverage (seeded — a fact about the generator, not 
     const SEED = 20260828;
     const NUM_RUNS = 120;
     const counts = { binding: 0, slack: 0 };
-    const samples = fc.sample(fc.tuple(PERM_A_PARTS, PERM_A_MAX_ENTRIES, PERM_A_MAX_BYTES), {
+    const samples = await fc.sample(fc.tuple(PERM_A_PARTS, PERM_A_MAX_ENTRIES, PERM_A_MAX_BYTES), {
       numRuns: NUM_RUNS,
       seed: SEED,
     });
@@ -630,7 +630,7 @@ describe("PERM-B generator coverage (seeded — a fact about the generator, not 
     const SEED = 20260828;
     const NUM_RUNS = 200;
     const counts = { "multi-payload": 0, binding: 0, slack: 0 };
-    const samples = fc.sample(fc.tuple(PERM_B_SHAPE, PERM_B_MAX_ENTRIES, PERM_B_MAX_BYTES), {
+    const samples = await fc.sample(fc.tuple(PERM_B_SHAPE, PERM_B_MAX_ENTRIES, PERM_B_MAX_BYTES), {
       numRuns: NUM_RUNS,
       seed: SEED,
     });

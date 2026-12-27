@@ -6,7 +6,7 @@
  */
 import { describe, it, expect } from "bun:test";
 import { yieldTurns } from "../testing/deterministic-async";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import {
   MAX_NACK_GAP,
   RECV_BLOCK_WINDOW,

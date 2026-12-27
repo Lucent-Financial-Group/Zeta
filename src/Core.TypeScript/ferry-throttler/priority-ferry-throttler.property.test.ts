@@ -12,7 +12,7 @@
  */
 
 import { describe, expect, it } from "bun:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { PriorityFerryThrottler } from "./priority-ferry-throttler.ts";
 import type { PriorityFerryThrottlerConfig, LaneConfig, DrainingPolicy } from "./priority-config.ts";
 import { serializeConfig, deserializeConfig } from "./priority-config.ts";
@@ -32,21 +32,13 @@ describe("Property 1: Strict priority drain ordering", () => {
     await fc.assert(
       fc.asyncProperty(
         fc.integer({ min: 5, max: 50 }),
-        fc.integer({ min: 2, max: 3 }),
-        fc.infiniteStream(fc.nat({ max: 99 })),
-        async (numItems, numLanes, priorityStream) => {
+        fc.integer({ min: 2, max: 3 }).chain((numLanes) =>
+          fc.uniqueArray(fc.nat({ max: 99 }), { minLength: numLanes, maxLength: numLanes }),
+        ),
+        async (numItems, rawPriorities) => {
           // Generate distinct priorities for lanes (sorted ascending = higher priority first)
-          const priorities: number[] = [];
-          const seen = new Set<number>();
-          const iter = priorityStream[Symbol.iterator]();
-          while (priorities.length < numLanes) {
-            const { value } = iter.next();
-            if (value !== undefined && !seen.has(value as number)) {
-              seen.add(value as number);
-              priorities.push(value as number);
-            }
-          }
-          priorities.sort((a, b) => a - b);
+          const numLanes = rawPriorities.length;
+          const priorities = [...rawPriorities].sort((a, b) => a - b);
 
           const config: PriorityFerryThrottlerConfig = {
             maxDegreeOfParallelism: 1,

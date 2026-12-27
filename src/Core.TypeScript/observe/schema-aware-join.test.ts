@@ -14,7 +14,7 @@
 // ASCII only (BP-09).
 
 import { describe, expect, test } from "bun:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import {
   schemaZSet,
   applyDelta,
