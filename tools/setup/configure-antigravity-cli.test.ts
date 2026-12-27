@@ -222,7 +222,6 @@ describe("applyAntigravitySettings and CLI", () => {
     expect(first.existed).toBe(false);
     expect(first.changed).toBe(true);
     expect(first.wrote).toBe(true);
-    expect(existsSync(target)).toBe(true);
 
     if (process.platform !== "win32") {
       expect(statSync(target).mode & 0o777).toBe(0o600);

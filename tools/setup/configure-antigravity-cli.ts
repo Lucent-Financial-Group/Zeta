@@ -11,7 +11,6 @@
 
 import {
   chmodSync,
-  existsSync,
   mkdirSync,
   readFileSync,
   renameSync,
@@ -90,6 +89,17 @@ export function defaultSettingsPath(homeDir?: string): string {
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function readOptionalUtf8(path: string): string | null {
+  try {
+    return readFileSync(path, "utf8");
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === "ENOENT") {
+      return null;
+    }
+    throw err;
+  }
 }
 
 function readStringArray(value: unknown): string[] {
@@ -339,13 +349,10 @@ export function applyAntigravitySettings(
   opts: ApplyOptions = {},
 ): ApplyResult {
   const dryRun = opts.dryRun ?? false;
-  const existed = existsSync(targetPath);
+  const raw = readOptionalUtf8(targetPath);
+  const existed = raw !== null;
 
-  let existing: Record<string, unknown> = {};
-  if (existed) {
-    const raw = readFileSync(targetPath, "utf8");
-    existing = parseJsonObject(raw, targetPath);
-  }
+  const existing = existed ? parseJsonObject(raw, targetPath) : {};
 
   const mergeResult = mergeAntigravitySettings(existing, template, opts);
 
@@ -496,16 +503,14 @@ function main(): number {
   }
 
   if (args.mode === "check") {
-    let raw: string | null = null;
-    if (existsSync(args.targetPath)) {
-      try {
-        raw = readFileSync(args.targetPath, "utf8");
-      } catch (err) {
-        console.error(
-          `error: failed to read ${args.targetPath}: ${err instanceof Error ? err.message : String(err)}`,
-        );
-        return 2;
-      }
+    let raw: string | null;
+    try {
+      raw = readOptionalUtf8(args.targetPath);
+    } catch (err) {
+      console.error(
+        `error: failed to read ${args.targetPath}: ${err instanceof Error ? err.message : String(err)}`,
+      );
+      return 2;
     }
     const assessment = assessAntigravitySettings(raw, template);
     if (assessment.aligned) {
