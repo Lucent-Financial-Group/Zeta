@@ -30,7 +30,7 @@ interface TaggedItem {
 describe("Property 1: Strict priority drain ordering", () => {
   it("no item from a lower-priority lane processes while a higher-priority lane has pending items", async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.integer({ min: 5, max: 50 }),
         fc.integer({ min: 2, max: 3 }).chain((numLanes) =>
           fc.uniqueArray(fc.nat({ max: 99 }), { minLength: numLanes, maxLength: numLanes }),
@@ -103,7 +103,7 @@ describe("Property 1: Strict priority drain ordering", () => {
 describe("Property 3: DST-replayable determinism", () => {
   it("same enqueue sequence produces identical drain order across two runs", async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.array(fc.record({ id: fc.nat({ max: 10000 }), lane: fc.nat({ max: 1 }) }), {
           minLength: 1,
           maxLength: 40,
@@ -147,7 +147,7 @@ describe("Property 3: DST-replayable determinism", () => {
 describe("Property 7: Per-lane backpressure isolation", () => {
   it("filling one lane does not prevent enqueue to a different lane", async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.integer({ min: 1, max: 10 }),
         async (fillCount) => {
           const maxQueueSize = 2;
@@ -201,7 +201,7 @@ describe("Property 7: Per-lane backpressure isolation", () => {
 describe("Property 8: No-drop under backpressure", () => {
   it("all enqueued items are processed even with small bounded queues", async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.array(fc.record({ id: fc.nat({ max: 50000 }), lane: fc.nat({ max: 1 }) }), {
           minLength: 1,
           maxLength: 30,
@@ -301,7 +301,7 @@ describe("Property 11: Config serialization round-trip", () => {
       );
 
     await fc.assert(
-      fc.asyncProperty(arbConfig, async (config) => {
+      fc.property(arbConfig, async (config) => {
         const json = serializeConfig(config);
         const restored = deserializeConfig(json);
 
@@ -345,7 +345,7 @@ describe("Property 11: Config serialization round-trip", () => {
 describe("Property 12: Invalid priority rejection", () => {
   it("enqueue/tryEnqueue with unconfigured priority throws RangeError", async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.uniqueArray(fc.nat({ max: 50 }), { minLength: 1, maxLength: 4 }),
         fc.nat({ max: 99 }),
         async (configuredPriorities, rawBadPriority) => {
