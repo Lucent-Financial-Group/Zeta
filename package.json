@@ -131,7 +131,7 @@
     "@scure/bip39": "2.5.0",
     "cborg": "7.0.1",
     "epub-gen-memory": "^1.1.2",
-    "micro-key-producer": "0.10.2",
+    "micro-key-producer": "0.11.0",
     "pg": "8.23.1",
     "yaml": "^2.9.1"
   }
