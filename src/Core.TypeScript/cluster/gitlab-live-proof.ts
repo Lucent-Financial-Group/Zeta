@@ -86,14 +86,17 @@ export interface AppSample {
 
 /**
  * Did the Application STAY synced across these polls? null when it did, else why not. The Application must be Synced at
- * EVERY poll (leaving Synced is the flap this check exists for: a stale Job "requiring pruning") and must END Healthy.
- * A Progressing poll between is a workload rollout -- on the one CPU-hot lane node the HPAs scale sidekiq 1 -> 2 right
- * after a sync (run 45655574372) -- not the Application flapping, so it is not judged on its own.
+ * EVERY poll (leaving Synced is the flap this check exists for: a stale Job "requiring pruning"), every intermediate poll
+ * must be Healthy or Progressing (any Degraded / Missing / Suspended / Unknown intermediate poll fails), and the last
+ * poll must be Healthy. A Progressing poll between is a workload rollout -- on the one CPU-hot lane node the HPAs scale
+ * sidekiq 1 -> 2 right after a sync (run 45655574372) -- not the Application flapping, so it is allowed transiently.
  */
 export function stayedSynced(samples: readonly AppSample[]): string | null {
   if (samples.length === 0) return "no polls were taken, so nothing is known";
   const left = samples.findIndex((x) => x.sync !== "Synced");
   if (left >= 0) return `sync=${samples[left]!.sync} at poll ${String(left + 1)} of ${String(samples.length)}`;
+  const unhealthy = samples.findIndex((x) => x.health !== "Healthy" && x.health !== "Progressing");
+  if (unhealthy >= 0) return `health=${samples[unhealthy]!.health} at poll ${String(unhealthy + 1)} of ${String(samples.length)}`;
   const last = samples[samples.length - 1]!;
   return last.health === "Healthy" ? null : `ended health=${last.health} after ${String(samples.length)} polls`;
 }

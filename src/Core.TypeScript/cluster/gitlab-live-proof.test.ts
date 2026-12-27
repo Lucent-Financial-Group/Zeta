@@ -493,6 +493,11 @@ describe("(a+) a second sync STAYS synced -- a rollout in progress is not a flap
     expect(flap).toContain("OutOfSync");
   });
 
+  test("an unhealthy intermediate poll (e.g. Degraded) fails even when it recovers to Healthy", () => {
+    expect(stayedSynced([synced("Healthy"), synced("Degraded"), synced("Healthy")])).toContain("Degraded");
+    expect(stayedSynced([synced("Healthy"), synced("Progressing"), synced("Healthy")])).toBeNull();
+  });
+
   test("ending anything but Healthy is not settled", () => {
     expect(stayedSynced([synced("Healthy"), synced("Progressing")])).toContain("Progressing");
     expect(stayedSynced([synced("Healthy"), synced("Degraded")])).toContain("Degraded");
