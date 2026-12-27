@@ -1,8 +1,8 @@
 {
-  "measuredOn": "2026-10-02",
+  "measuredOn": "2026-12-27",
   "appsDiscovered": 61,
   "charts": {
-    "code.forgejo.org/forgejo-helm|forgejo|17.1.5": {
+    "code.forgejo.org/forgejo-helm|forgejo|17.3.5": {
       "literal": {
         "affinity": {},
         "apiVersions": {},
@@ -373,13 +373,17 @@
         "topologySpreadConstraints"
       ],
       "dynamic": ["httpRoute.hostnames", "ingress.hosts"],
-      "charts": ["<root>=common@2.41.0", "<root>=forgejo@17.1.5"]
+      "charts": ["<root>=common@2.41.0", "<root>=forgejo@17.3.5"]
     },
-    "ghcr.io/actions/actions-runner-controller-charts|gha-runner-scale-set-controller|0.14.2": {
+    "ghcr.io/actions/actions-runner-controller-charts|gha-runner-scale-set-controller|0.15.1": {
       "literal": {
         "affinity": {},
         "env": {},
         "flags": {
+          "autoscalingListenerMaxConcurrentReconciles": {},
+          "autoscalingRunnerSetMaxConcurrentReconciles": {},
+          "ephemeralRunnerMaxConcurrentReconciles": {},
+          "ephemeralRunnerSetMaxConcurrentReconciles": {},
           "excludeLabelPropagationPrefixes": {},
           "healthProbeBindAddress": {},
           "k8sClientRateLimiterBurst": {},
@@ -387,8 +391,7 @@
           "logFormat": {},
           "logLevel": {},
           "rateLimiter": {},
-          "runnerMaxConcurrentReconciles": {},
-          "updateStrategy": {},
+          "terminatedRunnerPodGracePeriodSeconds": {},
           "watchSingleNamespace": {}
         },
         "fullnameOverride": {},
@@ -416,6 +419,7 @@
           "create": {},
           "name": {}
         },
+        "terminationGracePeriodSeconds": {},
         "tolerations": {},
         "topologySpreadConstraints": {},
         "volumeMounts": {},
@@ -440,9 +444,9 @@
         "volumes"
       ],
       "dynamic": [],
-      "charts": ["<root>=gha-runner-scale-set-controller@0.14.2"]
+      "charts": ["<root>=gha-runner-scale-set-controller@0.15.1"]
     },
-    "ghcr.io/actions/actions-runner-controller-charts|gha-runner-scale-set|0.14.2": {
+    "ghcr.io/actions/actions-runner-controller-charts|gha-runner-scale-set|0.15.1": {
       "literal": {
         "annotations": {},
         "containerMode": {},
@@ -472,8 +476,19 @@
           "type": {}
         },
         "labels": {},
+        "listenerConfig": {
+          "scaler": {
+            "burst": {},
+            "qps": {}
+          }
+        },
         "listenerMetrics": {},
-        "listenerTemplate": {},
+        "listenerTemplate": {
+          "metadata": {
+            "annotations": {},
+            "labels": {}
+          }
+        },
         "maxRunners": {},
         "minRunners": {},
         "nameOverride": {},
@@ -527,13 +542,16 @@
         "runnerScaleSetName": {},
         "scaleSetLabels": {},
         "template": {
-          "metadata": {},
+          "metadata": {
+            "annotations": {},
+            "labels": {}
+          },
           "spec": {}
         }
       },
       "open": ["containerMode", "global", "keyVault.proxy", "proxy.noProxy", "scaleSetLabels", "template.spec"],
       "dynamic": [],
-      "charts": ["<root>=gha-runner-scale-set@0.14.2"]
+      "charts": ["<root>=gha-runner-scale-set@0.15.1"]
     },
     "ghcr.io/vectorize-io/charts|hindsight|0.3.0": {
       "literal": {
@@ -909,7 +927,7 @@
       "dynamic": [],
       "charts": ["<root>=hindsight@0.9.2"]
     },
-    "https://argoproj.github.io/argo-helm|argo-cd|10.8.0": {
+    "https://argoproj.github.io/argo-helm|argo-cd|10.20.14": {
       "literal": {
         "apiVersionOverrides": {},
         "applicationSet": {
@@ -959,6 +977,7 @@
           "emptyDir": {
             "sizeLimit": {}
           },
+          "existingVolumes": {},
           "extraArgs": {},
           "extraContainers": {},
           "extraEnv": {},
@@ -1054,7 +1073,8 @@
             "enabled": {},
             "labels": {},
             "maxUnavailable": {},
-            "minAvailable": {}
+            "minAvailable": {},
+            "unhealthyPodEvictionPolicy": {}
           },
           "podAnnotations": {},
           "podLabels": {},
@@ -1299,6 +1319,7 @@
           },
           "env": {},
           "envFrom": {},
+          "existingVolumes": {},
           "extraArgs": {},
           "extraContainers": {},
           "heartbeatTime": {},
@@ -1366,7 +1387,8 @@
             "enabled": {},
             "labels": {},
             "maxUnavailable": {},
-            "minAvailable": {}
+            "minAvailable": {},
+            "unhealthyPodEvictionPolicy": {}
           },
           "podAnnotations": {},
           "podLabels": {},
@@ -1384,6 +1406,10 @@
           "revisionHistoryLimit": {},
           "roleRules": {},
           "runtimeClassName": {},
+          "service": {
+            "annotations": {},
+            "labels": {}
+          },
           "serviceAccount": {
             "annotations": {},
             "automountServiceAccountToken": {},
@@ -1470,6 +1496,7 @@
           "enabled": {},
           "env": {},
           "envFrom": {},
+          "existingVolumes": {},
           "extraArgs": {},
           "extraContainers": {},
           "image": {
@@ -1529,7 +1556,8 @@
             "enabled": {},
             "labels": {},
             "maxUnavailable": {},
-            "minAvailable": {}
+            "minAvailable": {},
+            "unhealthyPodEvictionPolicy": {}
           },
           "podAnnotations": {},
           "podLabels": {},
@@ -1545,6 +1573,7 @@
             "successThreshold": {},
             "timeoutSeconds": {}
           },
+          "replicas": {},
           "resources": {},
           "runtimeClassName": {},
           "serviceAccount": {
@@ -1568,6 +1597,9 @@
             "periodSeconds": {},
             "successThreshold": {},
             "timeoutSeconds": {}
+          },
+          "storage": {
+            "type": {}
           },
           "terminationGracePeriodSeconds": {},
           "tolerations": {},
@@ -1603,6 +1635,7 @@
           "argocdUrl": {},
           "automountServiceAccountToken": {},
           "clusterRoleRules": {
+            "enabled": {},
             "rules": {}
           },
           "cm": {
@@ -1690,7 +1723,8 @@
             "enabled": {},
             "labels": {},
             "maxUnavailable": {},
-            "minAvailable": {}
+            "minAvailable": {},
+            "unhealthyPodEvictionPolicy": {}
           },
           "podAnnotations": {},
           "podLabels": {},
@@ -1767,6 +1801,7 @@
           "enabled": {},
           "env": {},
           "envFrom": {},
+          "existingSecret": {},
           "exporter": {
             "containerSecurityContext": {
               "allowPrivilegeEscalation": {},
@@ -1856,7 +1891,8 @@
             "enabled": {},
             "labels": {},
             "maxUnavailable": {},
-            "minAvailable": {}
+            "minAvailable": {},
+            "unhealthyPodEvictionPolicy": {}
           },
           "podAnnotations": {},
           "podLabels": {},
@@ -1890,6 +1926,13 @@
           },
           "servicePort": {},
           "terminationGracePeriodSeconds": {},
+          "tls": {
+            "caCertFile": {},
+            "certFile": {},
+            "enabled": {},
+            "keyFile": {},
+            "secretName": {}
+          },
           "tolerations": {},
           "topologySpreadConstraints": {},
           "volumeMounts": {},
@@ -2298,7 +2341,10 @@
           }
         },
         "redisSecretInit": {
+          "activeDeadlineSeconds": {},
           "affinity": {},
+          "automountServiceAccountToken": {},
+          "backoffLimit": {},
           "containerSecurityContext": {
             "allowPrivilegeEscalation": {},
             "capabilities": {
@@ -2329,7 +2375,11 @@
           "priorityClassName": {},
           "resources": {},
           "runtimeClassName": {},
-          "securityContext": {},
+          "securityContext": {
+            "seccompProfile": {
+              "type": {}
+            }
+          },
           "serviceAccount": {
             "annotations": {},
             "automountServiceAccountToken": {},
@@ -2447,7 +2497,8 @@
             "enabled": {},
             "labels": {},
             "maxUnavailable": {},
-            "minAvailable": {}
+            "minAvailable": {},
+            "unhealthyPodEvictionPolicy": {}
           },
           "podAnnotations": {},
           "podLabels": {},
@@ -2578,8 +2629,10 @@
           "emptyDir": {
             "sizeLimit": {}
           },
+          "enabled": {},
           "env": {},
           "envFrom": {},
+          "existingVolumes": {},
           "extensions": {
             "containerSecurityContext": {
               "allowPrivilegeEscalation": {},
@@ -2732,7 +2785,8 @@
             "enabled": {},
             "labels": {},
             "maxUnavailable": {},
-            "minAvailable": {}
+            "minAvailable": {},
+            "unhealthyPodEvictionPolicy": {}
           },
           "podAnnotations": {},
           "podLabels": {},
@@ -2820,6 +2874,7 @@
         "applicationSet.deploymentLabels",
         "applicationSet.deploymentStrategy",
         "applicationSet.dnsConfig",
+        "applicationSet.existingVolumes",
         "applicationSet.extraArgs",
         "applicationSet.extraContainers",
         "applicationSet.extraEnv",
@@ -2925,6 +2980,7 @@
         "controller.dnsConfig",
         "controller.env",
         "controller.envFrom",
+        "controller.existingVolumes",
         "controller.extraArgs",
         "controller.extraContainers",
         "controller.imagePullSecrets",
@@ -2949,6 +3005,8 @@
         "controller.podLabels",
         "controller.resources",
         "controller.roleRules",
+        "controller.service.annotations",
+        "controller.service.labels",
         "controller.serviceAccount.annotations",
         "controller.serviceAccount.labels",
         "controller.statefulsetAnnotations",
@@ -2973,6 +3031,7 @@
         "dex.dnsConfig",
         "dex.env",
         "dex.envFrom",
+        "dex.existingVolumes",
         "dex.extraArgs",
         "dex.extraContainers",
         "dex.imagePullSecrets",
@@ -3003,7 +3062,6 @@
         "dex.vpa.recommenders",
         "dex.vpa.startupBoost",
         "externalRedis.secretAnnotations",
-        "extraObjects",
         "global",
         "notifications.affinity",
         "notifications.clusterRoleRules.rules",
@@ -3192,7 +3250,6 @@
         "redisSecretInit.podAnnotations",
         "redisSecretInit.podLabels",
         "redisSecretInit.resources",
-        "redisSecretInit.securityContext",
         "redisSecretInit.serviceAccount.annotations",
         "redisSecretInit.tolerations",
         "repoServer.affinity",
@@ -3264,6 +3321,7 @@
         "server.dnsConfig",
         "server.env",
         "server.envFrom",
+        "server.existingVolumes",
         "server.extensions.containerSecurityContext.capabilities.drop",
         "server.extensions.extensionList",
         "server.extensions.resources",
@@ -3335,9 +3393,9 @@
         "server.vpa.startupBoost"
       ],
       "dynamic": [],
-      "charts": ["<root>=argo-cd@10.8.0", "redis-ha=redis-ha@4.38.0"]
+      "charts": ["<root>=argo-cd@10.20.14", "redis-ha=redis-ha@4.38.0"]
     },
-    "https://argoproj.github.io/argo-helm|argo-rollouts|2.43.0": {
+    "https://argoproj.github.io/argo-helm|argo-rollouts|2.44.2": {
       "literal": {
         "apiVersionOverrides": {
           "ingress": {}
@@ -3387,9 +3445,11 @@
               "additionalAnnotations": {},
               "additionalLabels": {},
               "enabled": {},
+              "interval": {},
               "metricRelabelings": {},
               "namespace": {},
               "relabelings": {},
+              "scrapeTimeout": {},
               "tlsConfig": {}
             }
           },
@@ -3420,6 +3480,7 @@
         "crdAnnotations": {},
         "createClusterAggregateRoles": {},
         "dashboard": {
+          "address": {},
           "affinity": {},
           "component": {},
           "containerSecurityContext": {},
@@ -3454,6 +3515,7 @@
             "paths": {},
             "tls": {}
           },
+          "livenessProbe": {},
           "logging": {
             "kloglevel": {},
             "level": {}
@@ -3470,6 +3532,7 @@
           "podLabels": {},
           "podSecurityContext": {},
           "priorityClassName": {},
+          "readinessProbe": {},
           "readonly": {},
           "replicas": {},
           "resources": {},
@@ -3596,12 +3659,14 @@
         "dashboard.ingress.pathType",
         "dashboard.ingress.paths",
         "dashboard.ingress.tls",
+        "dashboard.livenessProbe",
         "dashboard.nodeSelector",
         "dashboard.pdb.annotations",
         "dashboard.pdb.labels",
         "dashboard.podAnnotations",
         "dashboard.podLabels",
         "dashboard.podSecurityContext",
+        "dashboard.readinessProbe",
         "dashboard.resources",
         "dashboard.service.annotations",
         "dashboard.service.externalIPs",
@@ -3630,9 +3695,9 @@
         "serviceAnnotations"
       ],
       "dynamic": [],
-      "charts": ["<root>=argo-rollouts@2.43.0"]
+      "charts": ["<root>=argo-rollouts@2.44.2"]
     },
-    "https://argoproj.github.io/argo-helm|argo-workflows|2.0.4": {
+    "https://argoproj.github.io/argo-helm|argo-workflows|2.0.23": {
       "literal": {
         "apiVersionOverrides": {
           "autoscaling": {},
@@ -3657,11 +3722,14 @@
           "configMap": {
             "annotations": {},
             "create": {},
-            "name": {}
+            "name": {},
+            "restartOnChange": {}
           },
           "cronWorkflowWorkers": {},
           "deploymentAnnotations": {},
           "disableAgentPodCreation": {},
+          "dnsConfig": {},
+          "dnsPolicy": {},
           "envFrom": {},
           "extraArgs": {},
           "extraContainers": {},
@@ -3709,10 +3777,12 @@
             "portName": {},
             "relabelings": {},
             "scheme": {},
+            "scrapeTimeout": {},
             "secure": {},
             "servicePort": {},
             "servicePortName": {},
-            "targetLabels": {}
+            "targetLabels": {},
+            "temporality": {}
           },
           "name": {},
           "namespaceParallelism": {},
@@ -3729,7 +3799,8 @@
           "pdb": {
             "enabled": {},
             "maxUnavailable": {},
-            "minAvailable": {}
+            "minAvailable": {},
+            "unhealthyPodEvictionPolicy": {}
           },
           "persistence": {},
           "podAnnotations": {},
@@ -3774,6 +3845,7 @@
             "path": {},
             "port": {},
             "scheme": {},
+            "scrapeTimeout": {},
             "secure": {},
             "servicePort": {},
             "servicePortName": {}
@@ -3833,6 +3905,7 @@
           "args": {},
           "env": {},
           "image": {
+            "nonroot": {},
             "pullPolicy": {},
             "registry": {},
             "repository": {},
@@ -3895,6 +3968,8 @@
             "enabled": {}
           },
           "deploymentAnnotations": {},
+          "dnsConfig": {},
+          "dnsPolicy": {},
           "enabled": {},
           "envFrom": {},
           "extraArgs": {},
@@ -3956,7 +4031,8 @@
           "pdb": {
             "enabled": {},
             "maxUnavailable": {},
-            "minAvailable": {}
+            "minAvailable": {},
+            "unhealthyPodEvictionPolicy": {}
           },
           "podAnnotations": {},
           "podLabels": {},
@@ -4047,6 +4123,7 @@
         "controller.columns",
         "controller.configMap.annotations",
         "controller.deploymentAnnotations",
+        "controller.dnsConfig",
         "controller.envFrom",
         "controller.extraArgs",
         "controller.extraContainers",
@@ -4115,6 +4192,7 @@
         "server.backendTLSPolicy.targetRefs",
         "server.backendTLSPolicy.validation",
         "server.deploymentAnnotations",
+        "server.dnsConfig",
         "server.envFrom",
         "server.extraArgs",
         "server.extraContainers",
@@ -4160,9 +4238,9 @@
         "workflow.serviceAccount.pullSecrets"
       ],
       "dynamic": [],
-      "charts": ["<root>=argo-workflows@2.0.4"]
+      "charts": ["<root>=argo-workflows@2.0.23"]
     },
-    "https://bitnami.github.io/sealed-secrets|sealed-secrets|2.19.3": {
+    "https://bitnami.github.io/sealed-secrets|sealed-secrets|2.22.0": {
       "literal": {
         "additionalNamespaces": {},
         "additionalVolumeMounts": {},
@@ -4409,7 +4487,7 @@
         "tolerations"
       ],
       "dynamic": [],
-      "charts": ["<root>=sealed-secrets@2.19.3"]
+      "charts": ["<root>=sealed-secrets@2.22.0"]
     },
     "https://charts.cockroachdb.com/|cockroachdb|22.0.3": {
       "literal": {
@@ -6390,7 +6468,7 @@
         "postgresql=postgresql@11.9.13"
       ]
     },
-    "https://charts.gitlab.io/|gitlab|10.4.1": {
+    "https://charts.gitlab.io/|gitlab|10.7.0": {
       "literal": {
         "ai-gateway": {
           "affinity": {},
@@ -6406,8 +6484,7 @@
             "enabled": {},
             "maxReplicas": {},
             "minReplicas": {},
-            "targetCPUUtilizationPercentage": {},
-            "targetMemoryUtilizationPercentage": {}
+            "targetCPUUtilizationPercentage": {}
           },
           "backendTLSPolicy": {
             "hostname": {}
@@ -6417,13 +6494,20 @@
             "disableStreaming": {},
             "enabled": {}
           },
+          "deploymentAnnotations": {},
           "docsUrl": {},
           "duoWorkflow": {
             "authEnabled": {},
+            "autoscaling": {},
             "cloudConnectorServiceName": {},
             "enabled": {},
             "host": {},
-            "port": {}
+            "livenessProbe": {},
+            "port": {},
+            "readinessProbe": {},
+            "replicaCount": {},
+            "resources": {},
+            "startupProbe": {}
           },
           "duoWorkflowSigningKey": {},
           "duoWorkflowValidationKey": {},
@@ -6462,6 +6546,7 @@
           },
           "grpc-tls-proxy": {
             "enabled": {},
+            "global": {},
             "image": {
               "pullPolicy": {},
               "repository": {},
@@ -6529,6 +6614,7 @@
             "threadMonitoringEnabled": {},
             "threadMonitoringInterval": {}
           },
+          "legacyService": {},
           "livenessProbe": {},
           "logging": {
             "file": {},
@@ -6992,9 +7078,6 @@
           "dnsConfig": {},
           "email": {},
           "global": {
-            "gatewayApi": {
-              "configureCertmanager": {}
-            },
             "image": {},
             "ingress": {},
             "kubectl": {
@@ -7104,8 +7187,10 @@
                   "io/scrape": {}
                 }
               },
+              "extraContainers": {},
               "extraVolumeMounts": {},
               "extraVolumes": {},
+              "initContainers": {},
               "labels": {},
               "nodeSelector": {},
               "securityContext": {
@@ -7189,7 +7274,13 @@
             "name": {}
           },
           "envoy": {
-            "clientTrafficPolicySpec": {},
+            "clientTrafficPolicySpec": {
+              "headers": {
+                "host": {
+                  "stripTrailingHostDot": {}
+                }
+              }
+            },
             "metrics": {
               "envoyGateway": {
                 "serviceMonitor": {}
@@ -7238,6 +7329,7 @@
           "fullnameOverride": {},
           "gitlabUrl": {},
           "hostAliases": {},
+          "hostUsers": {},
           "hostname": {},
           "hpa": {
             "maxReplicas": {},
@@ -7247,6 +7339,7 @@
           "image": {
             "image": {},
             "registry": {},
+            "repository": {},
             "tag": {}
           },
           "imagePullPolicy": {},
@@ -7272,6 +7365,9 @@
             },
             "port": {},
             "portName": {},
+            "prometheusAnnotations": {
+              "enabled": {}
+            },
             "serviceMonitor": {
               "annotations": {},
               "enabled": {},
@@ -7321,6 +7417,8 @@
             "configOverride": {},
             "configPath": {},
             "executor": {},
+            "hostUsers": {},
+            "hostUsersOverwriteAllowed": {},
             "jobNamespace": {},
             "locked": {},
             "maximumTimeout": {},
@@ -7372,6 +7470,7 @@
             },
             "internalPort": {},
             "internalTrafficPolicy": {},
+            "labels": {},
             "loadBalancerSourceRanges": {},
             "nodePort": {},
             "publicIP": {},
@@ -7396,6 +7495,7 @@
               "enabled": {}
             }
           },
+          "clusterDomain": {},
           "deployment": {
             "podAnnotations": {},
             "podDisruptionBudget": {
@@ -7423,6 +7523,8 @@
             "listen": {
               "port": {}
             },
+            "livenessProbe": {},
+            "readinessProbe": {},
             "replicas": {},
             "resources": {},
             "securityContext": {},
@@ -7444,11 +7546,7 @@
             },
             "updateStrategy": {}
           },
-          "global": {
-            "certificates": {
-              "customCAs": {}
-            }
-          },
+          "global": {},
           "image": {
             "pullPolicy": {}
           },
@@ -7475,6 +7573,8 @@
             "listen": {
               "port": {}
             },
+            "livenessProbe": {},
+            "readinessProbe": {},
             "resources": {},
             "securityContext": {}
           },
@@ -7568,6 +7668,8 @@
             "listen": {
               "port": {}
             },
+            "livenessProbe": {},
+            "readinessProbe": {},
             "resources": {},
             "securityContext": {}
           }
@@ -8969,6 +9071,7 @@
               }
             },
             "cacheSize": {},
+            "clusterName": {},
             "clusterPort": {},
             "initialize": {
               "boundAudiences": {},
@@ -8996,7 +9099,8 @@
                 "maxIdleConnections": {},
                 "maxParallel": {},
                 "skipCreateTable": {},
-                "table": {}
+                "table": {},
+                "transactionMaxParallel": {}
               }
             },
             "telemetry": {
@@ -9013,6 +9117,12 @@
             "unseal": {
               "awskms": {},
               "static": {}
+            },
+            "xForwardedFor": {
+              "authorizedAddrs": {},
+              "hopSkips": {},
+              "rejectNotAuthorized": {},
+              "rejectNotPresent": {}
             }
           },
           "extraVolumeMounts": {},
@@ -9087,7 +9197,6 @@
           },
           "serviceActive": {
             "annotations": {},
-            "port": {},
             "type": {}
           },
           "serviceInactive": {
@@ -9119,6 +9228,7 @@
           "secret": {}
         },
         "prometheus": {},
+        "psql": {},
         "redis": {},
         "registry": {
           "affinity": {
@@ -9295,7 +9405,6 @@
             "image": {},
             "ingress": {
               "annotations": {},
-              "apiVersion": {},
               "configureCertmanager": {},
               "enabled": {},
               "path": {},
@@ -9538,6 +9647,7 @@
             "internalPort": {},
             "loadBalancerIP": {},
             "name": {},
+            "trafficDistribution": {},
             "type": {}
           },
           "serviceAccount": {
@@ -9591,6 +9701,7 @@
           "enabled": {},
           "env": {},
           "podLabels": {},
+          "provider": {},
           "rbac": {
             "create": {}
           },
@@ -9831,7 +9942,14 @@
         "upgradeCheck": {
           "annotations": {},
           "configMapAnnotations": {},
-          "containerSecurityContext": {},
+          "containerSecurityContext": {
+            "allowPrivilegeEscalation": {},
+            "capabilities": {
+              "drop": {}
+            },
+            "runAsNonRoot": {},
+            "runAsUser": {}
+          },
           "dnsConfig": {},
           "enabled": {},
           "image": {},
@@ -9858,6 +9976,12 @@
         "ai-gateway.aigwSigningKey",
         "ai-gateway.aigwValidationKey",
         "ai-gateway.anthropicApiKey",
+        "ai-gateway.deploymentAnnotations",
+        "ai-gateway.duoWorkflow.autoscaling",
+        "ai-gateway.duoWorkflow.livenessProbe",
+        "ai-gateway.duoWorkflow.readinessProbe",
+        "ai-gateway.duoWorkflow.resources",
+        "ai-gateway.duoWorkflow.startupProbe",
         "ai-gateway.duoWorkflowSigningKey",
         "ai-gateway.duoWorkflowValidationKey",
         "ai-gateway.extraConfigMapRefs",
@@ -9877,6 +10001,7 @@
         "ai-gateway.ingress.hosts",
         "ai-gateway.ingress.tls",
         "ai-gateway.init.containerSecurityContext",
+        "ai-gateway.legacyService",
         "ai-gateway.livenessProbe",
         "ai-gateway.nodeSelector",
         "ai-gateway.podAnnotations",
@@ -9896,7 +10021,6 @@
         "certmanager-issuer.common.labels",
         "certmanager-issuer.containerSecurityContext.capabilities.drop",
         "certmanager-issuer.dnsConfig",
-        "certmanager-issuer.global.gatewayApi.configureCertmanager",
         "certmanager-issuer.global.kubectl.securityContext",
         "certmanager-issuer.resources",
         "certmanager.affinity",
@@ -9995,8 +10119,10 @@
         "envoy-gateway.deployment.envoyGateway.strategy",
         "envoy-gateway.deployment.envoyGateway.wasmCacheVolume",
         "envoy-gateway.deployment.pod.affinity",
+        "envoy-gateway.deployment.pod.extraContainers",
         "envoy-gateway.deployment.pod.extraVolumeMounts",
         "envoy-gateway.deployment.pod.extraVolumes",
+        "envoy-gateway.deployment.pod.initContainers",
         "envoy-gateway.deployment.pod.labels",
         "envoy-gateway.deployment.pod.nodeSelector",
         "envoy-gateway.deployment.pod.tolerations",
@@ -10011,7 +10137,6 @@
         "envoy-gateway.hpa.metrics",
         "envoy-gateway.service.annotations",
         "envoy-gateway.topologyInjector.annotations",
-        "gatewayApiResources.envoy.clientTrafficPolicySpec",
         "gatewayApiResources.envoy.metrics.envoyGateway.serviceMonitor",
         "gatewayApiResources.envoy.metrics.envoyProxy.podMonitor",
         "gatewayApiResources.envoy.proxySpec",
@@ -10073,6 +10198,7 @@
         "gitlab-runner.sessionServer.annotations",
         "gitlab-runner.sessionServer.ingress.annotations",
         "gitlab-runner.sessionServer.ingress.tls",
+        "gitlab-runner.sessionServer.labels",
         "gitlab-runner.sessionServer.loadBalancerSourceRanges",
         "gitlab-runner.startupProbe",
         "gitlab-runner.strategy",
@@ -10085,18 +10211,22 @@
         "gitlab-zoekt.deployment.podLabels",
         "gitlab-zoekt.deploymentAnnotations",
         "gitlab-zoekt.extraInitContainers",
-        "gitlab-zoekt.gateway.dnsResolver",
+        "gitlab-zoekt.gateway.livenessProbe",
+        "gitlab-zoekt.gateway.readinessProbe",
         "gitlab-zoekt.gateway.resources",
         "gitlab-zoekt.gateway.securityContext",
         "gitlab-zoekt.gateway.tls.certificate.annotations",
         "gitlab-zoekt.gateway.tls.certificate.dnsNames",
         "gitlab-zoekt.gateway.updateStrategy",
+        "gitlab-zoekt.global",
         "gitlab-zoekt.imagePullSecrets",
         "gitlab-zoekt.indexer.environment",
         "gitlab-zoekt.indexer.internalApi.gitlabUrl",
         "gitlab-zoekt.indexer.internalApi.secretKey",
         "gitlab-zoekt.indexer.internalApi.secretName",
         "gitlab-zoekt.indexer.internalApi.serviceUrl",
+        "gitlab-zoekt.indexer.livenessProbe",
+        "gitlab-zoekt.indexer.readinessProbe",
         "gitlab-zoekt.indexer.resources",
         "gitlab-zoekt.indexer.securityContext",
         "gitlab-zoekt.ingress.annotations",
@@ -10119,6 +10249,8 @@
         "gitlab-zoekt.tolerations",
         "gitlab-zoekt.updateStrategy",
         "gitlab-zoekt.webserver.environment",
+        "gitlab-zoekt.webserver.livenessProbe",
+        "gitlab-zoekt.webserver.readinessProbe",
         "gitlab-zoekt.webserver.resources",
         "gitlab-zoekt.webserver.securityContext",
         "global",
@@ -10447,6 +10579,7 @@
         "openbao.config.tlsDisable",
         "openbao.config.unseal.awskms",
         "openbao.config.unseal.static",
+        "openbao.config.xForwardedFor.authorizedAddrs",
         "openbao.gatewayRoute.annotations",
         "openbao.gatewayRoute.filters",
         "openbao.gatewayRoute.timeouts",
@@ -10482,6 +10615,7 @@
         "privateApi.key",
         "privateApi.secret",
         "prometheus",
+        "psql",
         "registry.affinity.nodeAffinity.values",
         "registry.annotations",
         "registry.common.labels",
@@ -10581,7 +10715,7 @@
         "traefik.volumes",
         "upgradeCheck.annotations",
         "upgradeCheck.configMapAnnotations",
-        "upgradeCheck.containerSecurityContext",
+        "upgradeCheck.containerSecurityContext.capabilities.drop",
         "upgradeCheck.dnsConfig",
         "upgradeCheck.image",
         "upgradeCheck.nodeSelector",
@@ -10601,42 +10735,42 @@
         "traefik.ports"
       ],
       "charts": [
-        "<root>=gitlab@10.4.1",
-        "ai-gateway.grpc-tls-proxy=grpc-tls-proxy@0.1.0",
-        "ai-gateway=ai-gateway@0.15.1",
-        "certmanager-issuer=certmanager-issuer@0.5.1",
-        "certmanager=cert-manager@v1.21.2",
+        "<root>=gitlab@10.7.0",
+        "ai-gateway.grpc-tls-proxy=grpc-tls-proxy@0.1.1",
+        "ai-gateway=ai-gateway@0.16.1",
+        "certmanager-issuer=certmanager-issuer@0.5.2",
+        "certmanager=cert-manager@v1.21.3",
         "envoy-gateway.crds=crds@0.0.0",
-        "envoy-gateway=gateway-helm@1.9.1",
-        "gitlab-runner=gitlab-runner@0.93.0",
-        "gitlab-zoekt=gitlab-zoekt@4.1.0",
-        "gitlab.geo-logcursor=geo-logcursor@10.4.1",
-        "gitlab.gitaly=gitaly@10.4.1",
-        "gitlab.gitlab-exporter=gitlab-exporter@10.4.1",
-        "gitlab.gitlab-pages=gitlab-pages@10.4.1",
-        "gitlab.gitlab-shell=gitlab-shell@10.4.1",
-        "gitlab.kas=kas@10.4.1",
-        "gitlab.mailroom=mailroom@10.4.1",
-        "gitlab.migrations=migrations@10.4.1",
-        "gitlab.praefect=praefect@10.4.1",
-        "gitlab.sidekiq=sidekiq@10.4.1",
-        "gitlab.toolbox=toolbox@10.4.1",
-        "gitlab.webservice=webservice@10.4.1",
+        "envoy-gateway=gateway-helm@1.10.1",
+        "gitlab-runner=gitlab-runner@0.95.2",
+        "gitlab-zoekt=gitlab-zoekt@4.2.1",
+        "gitlab.geo-logcursor=geo-logcursor@10.7.0",
+        "gitlab.gitaly=gitaly@10.7.0",
+        "gitlab.gitlab-exporter=gitlab-exporter@10.7.0",
+        "gitlab.gitlab-pages=gitlab-pages@10.7.0",
+        "gitlab.gitlab-shell=gitlab-shell@10.7.0",
+        "gitlab.kas=kas@10.7.0",
+        "gitlab.mailroom=mailroom@10.7.0",
+        "gitlab.migrations=migrations@10.7.0",
+        "gitlab.praefect=praefect@10.7.0",
+        "gitlab.sidekiq=sidekiq@10.7.0",
+        "gitlab.toolbox=toolbox@10.7.0",
+        "gitlab.webservice=webservice@10.7.0",
         "gitlab=gitlab@0.1.0",
         "haproxy=kubernetes-ingress@1.39.4",
         "nginx-ingress-geo=nginx-ingress@4.15.1",
         "nginx-ingress=nginx-ingress@4.15.1",
-        "openbao=openbao@0.18.1",
-        "prometheus.alertmanager=alertmanager@1.43.1",
-        "prometheus.kube-state-metrics=kube-state-metrics@8.4.2",
-        "prometheus.prometheus-node-exporter=prometheus-node-exporter@4.57.0",
-        "prometheus.prometheus-pushgateway=prometheus-pushgateway@3.8.0",
-        "prometheus=prometheus@29.29.0",
+        "openbao=openbao@1.2.5",
+        "prometheus.alertmanager=alertmanager@2.5.3",
+        "prometheus.kube-state-metrics=kube-state-metrics@9.2.0",
+        "prometheus.prometheus-node-exporter=prometheus-node-exporter@6.0.0",
+        "prometheus.prometheus-pushgateway=prometheus-pushgateway@3.11.2",
+        "prometheus=prometheus@31.2.0",
         "registry=registry@0.7.1",
         "traefik=traefik@10.19.4"
       ]
     },
-    "https://charts.jetstack.io|cert-manager|v1.21.1": {
+    "https://charts.jetstack.io|cert-manager|v1.22.0": {
       "literal": {
         "acmesolver": {
           "image": {
@@ -10648,6 +10782,11 @@
           "runtimeClassName": {}
         },
         "affinity": {},
+        "app": {
+          "issuer": {
+            "clusterResourceNamespace": {}
+          }
+        },
         "approveSignerNames": {},
         "automountServiceAccountToken": {},
         "cainjector": {
@@ -10736,6 +10875,7 @@
         "enableCertificateOwnerRef": {},
         "enableServiceLinks": {},
         "enabled": {},
+        "externalIssuers": {},
         "extraArgs": {},
         "extraContainers": {},
         "extraEnv": {},
@@ -10907,6 +11047,7 @@
         "strategy": {},
         "tolerations": {},
         "topologySpreadConstraints": {},
+        "vault-issuer": {},
         "volumeMounts": {},
         "volumes": {},
         "webhook": {
@@ -11027,8 +11168,10 @@
         "cainjector.topologySpreadConstraints",
         "cainjector.volumeMounts",
         "cainjector.volumes",
+        "clusterResourceNamespace",
         "config",
         "containerSecurityContext.capabilities.drop",
+        "externalIssuers",
         "extraArgs",
         "extraContainers",
         "extraEnv",
@@ -11059,6 +11202,7 @@
         "strategy",
         "tolerations",
         "topologySpreadConstraints",
+        "vault-issuer",
         "volumeMounts",
         "volumes",
         "webhook.affinity",
@@ -11082,13 +11226,14 @@
         "webhook.volumes"
       ],
       "dynamic": [],
-      "charts": ["<root>=cert-manager@v1.21.1"]
+      "charts": ["<root>=cert-manager@v1.22.0", "vault-issuer=vault-issuer@v0.2.1"]
     },
-    "https://charts.jetstack.io|trust-manager|v0.24.0": {
+    "https://charts.jetstack.io|trust-manager|v0.26.0": {
       "literal": {
         "affinity": {},
         "app": {
           "cipherSuites": {},
+          "curvePreferences": {},
           "leaderElection": {
             "enabled": {},
             "leaseDuration": {},
@@ -11266,18 +11411,20 @@
         "volumes"
       ],
       "dynamic": [],
-      "charts": ["<root>=trust-manager@v0.24.0"]
+      "charts": ["<root>=trust-manager@v0.26.0"]
     },
-    "https://charts.longhorn.io|longhorn|1.12.1": {
+    "https://charts.longhorn.io|longhorn|1.13.1": {
       "literal": {
         "annotations": {},
         "csi": {
+          "allowControllerSecretAccess": {},
           "attacherReplicaCount": {},
           "kubeletRootDir": {},
           "podAntiAffinityPreset": {},
           "provisionerReplicaCount": {},
           "resizerReplicaCount": {},
-          "snapshotterReplicaCount": {}
+          "snapshotterReplicaCount": {},
+          "volumeGroupSnapshotEnabled": {}
         },
         "defaultBackupStore": {
           "backupTarget": {},
@@ -11288,6 +11435,7 @@
           "allowCollectingLonghornUsageMetrics": {},
           "allowEmptyDiskSelectorVolume": {},
           "allowEmptyNodeSelectorVolume": {},
+          "allowInstanceManagerAutomaticUpgrade": {},
           "allowRecurringJobWhileVolumeDetached": {},
           "allowVolumeCreationWithDegradedAvailability": {},
           "autoCleanupRecurringJobBackupSnapshot": {},
@@ -11322,6 +11470,7 @@
           "defaultDataLocality": {},
           "defaultDataPath": {},
           "defaultLonghornStaticStorageClass": {},
+          "defaultNvmeTcpNrIoQueues": {},
           "defaultReplicaCount": {},
           "defaultUblkNumberOfQueue": {},
           "defaultUblkQueueDepth": {},
@@ -11340,6 +11489,8 @@
           "freezeFilesystemForSnapshot": {},
           "guaranteedInstanceManagerCPU": {},
           "instanceManagerPodLivenessProbeTimeout": {},
+          "instanceManagerUpgradeStartTime": {},
+          "instanceManagerUpgradeTimeout": {},
           "kubernetesClusterAutoscalerEnabled": {},
           "kubernetesMetricsServerMetricsEnabled": {},
           "logLevel": {},
@@ -11395,6 +11546,7 @@
         "httproute": {
           "annotations": {},
           "enabled": {},
+          "filters": {},
           "hostnames": {},
           "parentRefs": {},
           "path": {},
@@ -11500,6 +11652,17 @@
           "priorityClass": {},
           "tolerations": {}
         },
+        "longhornGlobalManager": {
+          "affinity": {},
+          "annotations": {},
+          "nodeSelector": {},
+          "podDisruptionBudget": {},
+          "priorityClass": {},
+          "replicas": {},
+          "resources": {},
+          "tolerations": {},
+          "topologySpreadConstraints": {}
+        },
         "longhornManager": {
           "distro": {},
           "log": {
@@ -11516,14 +11679,11 @@
         "longhornUI": {
           "affinity": {},
           "nodeSelector": {},
-          "podDisruptionBudget": {
-            "enabled": {},
-            "maxUnavailable": {},
-            "minAvailable": {}
-          },
+          "podDisruptionBudget": {},
           "priorityClass": {},
           "replicas": {},
-          "tolerations": {}
+          "tolerations": {},
+          "topologySpreadConstraints": {}
         },
         "metrics": {
           "serviceMonitor": {
@@ -11542,8 +11702,11 @@
         "networkPolicies": {
           "enabled": {},
           "kubeAPIServerSourceCIDRs": {},
+          "metricsScrapeSources": {},
+          "recoveryBackendAdditionalIngressPorts": {},
           "restrictInternalTraffic": {},
-          "type": {}
+          "type": {},
+          "v1DataEngineInitiatorSourceCIDRs": {}
         },
         "openshift": {
           "enabled": {},
@@ -11609,9 +11772,16 @@
           "registryUser": {}
         },
         "service": {
+          "admissionWebhook": {
+            "trafficDistribution": {}
+          },
           "manager": {
             "nodePort": {},
+            "trafficDistribution": {},
             "type": {}
+          },
+          "recoveryBackend": {
+            "trafficDistribution": {}
           },
           "ui": {
             "annotations": {},
@@ -11620,6 +11790,7 @@
             "loadBalancerIP": {},
             "loadBalancerSourceRanges": {},
             "nodePort": {},
+            "trafficDistribution": {},
             "type": {}
           }
         },
@@ -11634,12 +11805,19 @@
         "extraObjects",
         "global",
         "httproute.annotations",
+        "httproute.filters",
         "httproute.hostnames",
         "httproute.parentRefs",
         "ingress.annotations",
         "ingress.extraHosts",
         "longhornDriver.nodeSelector",
         "longhornDriver.tolerations",
+        "longhornGlobalManager.affinity",
+        "longhornGlobalManager.annotations",
+        "longhornGlobalManager.nodeSelector",
+        "longhornGlobalManager.podDisruptionBudget",
+        "longhornGlobalManager.tolerations",
+        "longhornGlobalManager.topologySpreadConstraints",
         "longhornManager.nodeSelector",
         "longhornManager.serviceAnnotations",
         "longhornManager.serviceLabels",
@@ -11647,12 +11825,17 @@
         "longhornManager.updateStrategy",
         "longhornUI.affinity",
         "longhornUI.nodeSelector",
+        "longhornUI.podDisruptionBudget",
         "longhornUI.tolerations",
+        "longhornUI.topologySpreadConstraints",
         "metrics.serviceMonitor.additionalLabels",
         "metrics.serviceMonitor.annotations",
         "metrics.serviceMonitor.metricRelabelings",
         "metrics.serviceMonitor.relabelings",
         "networkPolicies.kubeAPIServerSourceCIDRs",
+        "networkPolicies.metricsScrapeSources",
+        "networkPolicies.recoveryBackendAdditionalIngressPorts",
+        "networkPolicies.v1DataEngineInitiatorSourceCIDRs",
         "persistence.annotations",
         "persistence.recurringJobSelector.jobList",
         "service.ui.annotations",
@@ -11661,12 +11844,14 @@
         "serviceAccount.annotations"
       ],
       "dynamic": [],
-      "charts": ["<root>=longhorn@1.12.1"]
+      "charts": ["<root>=longhorn@1.13.1"]
     },
-    "https://cloudnative-pg.github.io/charts|cloudnative-pg|0.29.0": {
+    "https://cloudnative-pg.github.io/charts|cloudnative-pg|0.30.0": {
       "literal": {
         "additionalArgs": {},
         "additionalEnv": {},
+        "additionalVolumeMounts": {},
+        "additionalVolumes": {},
         "affinity": {},
         "commonAnnotations": {},
         "config": {
@@ -11706,7 +11891,9 @@
           "podMonitorAdditionalLabels": {},
           "podMonitorEnabled": {},
           "podMonitorMetricRelabelings": {},
-          "podMonitorRelabelings": {}
+          "podMonitorRelabelings": {},
+          "podMonitorScheme": {},
+          "podMonitorTLSConfig": {}
         },
         "monitoringQueriesConfigMap": {
           "name": {},
@@ -11716,6 +11903,12 @@
         "namespaceOverride": {},
         "nodeSelector": {},
         "podAnnotations": {},
+        "podDisruptionBudget": {
+          "enabled": {},
+          "maxUnavailable": {},
+          "minAvailable": {},
+          "unhealthyPodEvictionPolicy": {}
+        },
         "podLabels": {},
         "podSecurityContext": {},
         "priorityClassName": {},
@@ -11726,6 +11919,9 @@
         },
         "replicaCount": {},
         "resources": {},
+        "scratchData": {
+          "emptyDir": {}
+        },
         "service": {
           "ipFamilies": {},
           "ipFamilyPolicy": {},
@@ -11765,6 +11961,8 @@
       "open": [
         "additionalArgs",
         "additionalEnv",
+        "additionalVolumeMounts",
+        "additionalVolumes",
         "affinity",
         "commonAnnotations",
         "config.data",
@@ -11776,21 +11974,23 @@
         "monitoring.podMonitorAdditionalLabels",
         "monitoring.podMonitorMetricRelabelings",
         "monitoring.podMonitorRelabelings",
+        "monitoring.podMonitorTLSConfig",
         "monitoringQueriesConfigMap.queries",
         "nodeSelector",
         "podAnnotations",
         "podLabels",
         "podSecurityContext",
         "resources",
+        "scratchData.emptyDir",
         "service.ipFamilies",
         "tolerations",
         "topologySpreadConstraints",
         "updateStrategy"
       ],
       "dynamic": [],
-      "charts": ["<root>=cloudnative-pg@0.29.0", "monitoring=cluster@0.0.5"]
+      "charts": ["<root>=cloudnative-pg@0.30.0", "monitoring=cluster@0.0.5"]
     },
-    "https://cloudnative-pg.github.io/charts|plugin-barman-cloud|0.8.1": {
+    "https://cloudnative-pg.github.io/charts|plugin-barman-cloud|0.9.0": {
       "literal": {
         "additionalArgs": {},
         "additionalEnv": {},
@@ -11871,9 +12071,9 @@
         "updateStrategy"
       ],
       "dynamic": [],
-      "charts": ["<root>=plugin-barman-cloud@0.8.1"]
+      "charts": ["<root>=plugin-barman-cloud@0.9.0"]
     },
-    "https://dapr.github.io/helm-charts/|dapr|1.18.3": {
+    "https://dapr.github.io/helm-charts/|dapr|1.19.3": {
       "literal": {
         "dapr_config": {
           "component": {},
@@ -12053,6 +12253,9 @@
               "port": {}
             },
             "registry": {},
+            "scheduler": {
+              "enabled": {}
+            },
             "seccompProfile": {},
             "tag": {},
             "tolerations": {}
@@ -12262,6 +12465,7 @@
             "port": {}
           },
           "deploymentAnnotations": {},
+          "extraArgs": {},
           "extraEnvVars": {},
           "fullnameOverride": {},
           "global": {
@@ -12518,6 +12722,7 @@
         "dapr_scheduler.service.annotations",
         "dapr_scheduler.statefulsetAnnotations",
         "dapr_sentry.deploymentAnnotations",
+        "dapr_sentry.extraArgs",
         "dapr_sentry.extraEnvVars",
         "dapr_sentry.global.k8sLabels",
         "dapr_sentry.global.nodeSelector",
@@ -12548,17 +12753,17 @@
       ],
       "dynamic": [],
       "charts": [
-        "<root>=dapr@1.18.3",
-        "dapr_config=dapr_config@1.18.3",
-        "dapr_operator=dapr_operator@1.18.3",
-        "dapr_placement=dapr_placement@1.18.3",
-        "dapr_rbac=dapr_rbac@1.18.3",
-        "dapr_scheduler=dapr_scheduler@1.18.3",
-        "dapr_sentry=dapr_sentry@1.18.3",
-        "dapr_sidecar_injector=dapr_sidecar_injector@1.18.3"
+        "<root>=dapr@1.19.3",
+        "dapr_config=dapr_config@1.19.3",
+        "dapr_operator=dapr_operator@1.19.3",
+        "dapr_placement=dapr_placement@1.19.3",
+        "dapr_rbac=dapr_rbac@1.19.3",
+        "dapr_scheduler=dapr_scheduler@1.19.3",
+        "dapr_sentry=dapr_sentry@1.19.3",
+        "dapr_sidecar_injector=dapr_sidecar_injector@1.19.3"
       ]
     },
-    "https://docs.openziti.io/helm-charts/|ziti-controller|3.3.1": {
+    "https://docs.openziti.io/helm-charts/|ziti-controller|3.4.2": {
       "literal": {
         "additionalConfigs": {
           "cluster": {},
@@ -12688,7 +12893,8 @@
           },
           "alternativeIssuer": {},
           "caSecretName": {},
-          "enabled": {}
+          "enabled": {},
+          "remoteIntermediates": {}
         },
         "edition": {},
         "env": {},
@@ -12862,6 +13068,7 @@
         "ctrlPlaneCasBundle.caCert",
         "ctrlPlaneCasBundle.namespaceSelector",
         "edgeSignerPki.alternativeIssuer",
+        "edgeSignerPki.remoteIntermediates",
         "env",
         "envSecrets",
         "fabric.events.network",
@@ -12899,7 +13106,7 @@
         "webBindingPki.alternativeIssuer"
       ],
       "dynamic": [],
-      "charts": ["<root>=ziti-controller@3.3.1"]
+      "charts": ["<root>=ziti-controller@3.4.2"]
     },
     "https://go.temporal.io/helm-charts|temporal|0.59.0": {
       "literal": {
@@ -19205,7 +19412,7 @@
       "dynamic": [],
       "charts": ["<root>=tempo@2.3.0"]
     },
-    "https://grafana.github.io/helm-charts|alloy|1.12.1": {
+    "https://grafana.github.io/helm-charts|alloy|1.17.0": {
       "literal": {
         "$chart_tests": {},
         "agent": {},
@@ -19240,6 +19447,7 @@
             "extra": {},
             "varlog": {}
           },
+          "resizePolicy": {},
           "resources": {},
           "securityContext": {},
           "stabilityLevel": {},
@@ -19257,6 +19465,7 @@
             "repository": {},
             "tag": {}
           },
+          "resizePolicy": {},
           "resources": {
             "requests": {}
           },
@@ -19277,6 +19486,7 @@
         "controller": {
           "affinity": {},
           "autoscaling": {},
+          "dnsConfig": {},
           "dnsPolicy": {},
           "enableStatefulSetAutoDeletePVC": {},
           "extraAnnotations": {},
@@ -19317,6 +19527,7 @@
         "global": {},
         "image": {
           "digest": {},
+          "distroless": {},
           "pullPolicy": {},
           "pullSecrets": {},
           "registry": {},
@@ -19357,6 +19568,7 @@
           "externalTrafficPolicy": {},
           "internalTrafficPolicy": {},
           "nodePort": {},
+          "trafficDistribution": {},
           "type": {}
         },
         "serviceAccount": {
@@ -19385,14 +19597,17 @@
         "alloy.lifecycle",
         "alloy.livenessProbe",
         "alloy.mounts.extra",
+        "alloy.resizePolicy",
         "alloy.resources",
         "alloy.securityContext",
         "configReloader.customArgs",
         "configReloader.image.digest",
+        "configReloader.resizePolicy",
         "configReloader.resources.requests",
         "configReloader.securityContext.capabilities.drop",
         "controller.affinity",
         "controller.autoscaling",
+        "controller.dnsConfig",
         "controller.extraAnnotations",
         "controller.extraContainers",
         "controller.extraLabels",
@@ -19409,6 +19624,7 @@
         "global",
         "image.digest",
         "image.pullSecrets",
+        "image.tag",
         "ingress.annotations",
         "ingress.extraPaths",
         "ingress.faroPort",
@@ -19432,9 +19648,9 @@
         "serviceMonitor.tlsConfig"
       ],
       "dynamic": [],
-      "charts": ["<root>=alloy@1.12.1", "crds=crds@0.0.0"]
+      "charts": ["<root>=alloy@1.17.0", "crds=crds@0.0.0"]
     },
-    "https://grafana.github.io/helm-charts|mimir-distributed|6.2.0": {
+    "https://grafana.github.io/helm-charts|mimir-distributed|6.2.3": {
       "literal": {
         "admin-cache": {
           "port": {}
@@ -21680,14 +21896,14 @@
       ],
       "dynamic": [],
       "charts": [
-        "<root>=mimir-distributed@6.2.0",
+        "<root>=mimir-distributed@6.2.3",
         "grafana-agent-operator=grafana-agent-operator@0.5.2",
         "minio=minio@5.4.0",
         "rollout_operator.crds=crds@0.1.0",
         "rollout_operator=rollout-operator@0.50.1"
       ]
     },
-    "https://helm.cilium.io/|cilium|1.20.1": {
+    "https://helm.cilium.io/|cilium|1.20.6": {
       "literal": {
         "AsMap": {
           "ciliumEndpointSlice": {
@@ -23942,9 +24158,9 @@
         "tolerations"
       ],
       "dynamic": [],
-      "charts": ["<root>=cilium@1.20.1"]
+      "charts": ["<root>=cilium@1.20.6"]
     },
-    "https://helm.cilium.io|cilium|1.20.1": {
+    "https://helm.cilium.io|cilium|1.20.6": {
       "literal": {
         "AsMap": {
           "ciliumEndpointSlice": {
@@ -26199,9 +26415,9 @@
         "tolerations"
       ],
       "dynamic": [],
-      "charts": ["<root>=cilium@1.20.1"]
+      "charts": ["<root>=cilium@1.20.6"]
     },
-    "https://kedacore.github.io/charts|keda|2.20.2": {
+    "https://kedacore.github.io/charts|keda|2.21.2": {
       "literal": {
         "additionalAnnotations": {},
         "additionalLabels": {},
@@ -26248,6 +26464,12 @@
         "extraObjects": {},
         "global": {},
         "grpcTLSCertsSecret": {},
+        "hashiCorpVault": {
+          "kubernetesAuth": {
+            "audience": {},
+            "projectedTokenMountPath": {}
+          }
+        },
         "hashiCorpVaultTLS": {},
         "hostAliases": {},
         "http": {
@@ -26306,6 +26528,8 @@
           "dnsConfig": {},
           "dnsPolicy": {},
           "enabled": {},
+          "env": {},
+          "hostUsers": {},
           "livenessProbe": {
             "failureThreshold": {},
             "initialDelaySeconds": {},
@@ -26321,6 +26545,7 @@
             "successThreshold": {},
             "timeoutSeconds": {}
           },
+          "registerAPIService": {},
           "replicaCount": {},
           "revisionHistoryLimit": {},
           "tolerations": {},
@@ -26360,8 +26585,11 @@
           "disableCompression": {},
           "dnsConfig": {},
           "dnsPolicy": {},
+          "env": {},
           "extraContainers": {},
           "extraInitContainers": {},
+          "hostUsers": {},
+          "kubernetesApiTimeout": {},
           "leaderElectionID": {},
           "livenessProbe": {
             "failureThreshold": {},
@@ -26370,8 +26598,10 @@
             "successThreshold": {},
             "timeoutSeconds": {}
           },
+          "metricsServiceTargetPort": {},
           "name": {},
           "nodeSelector": {},
+          "outboundFilter": {},
           "readinessProbe": {
             "failureThreshold": {},
             "initialDelaySeconds": {},
@@ -26381,6 +26611,7 @@
           },
           "replicaCount": {},
           "revisionHistoryLimit": {},
+          "serviceAccountTokens": {},
           "tolerations": {},
           "useHostNetwork": {}
         },
@@ -26618,13 +26849,17 @@
             "extraVolumes": {}
           }
         },
+        "watchLabelSelector": {},
+        "watchLabelSelectorForTriggerauth": {},
         "watchNamespace": {},
         "webhooks": {
           "affinity": {},
           "dnsConfig": {},
           "enabled": {},
+          "env": {},
           "failurePolicy": {},
           "healthProbePort": {},
+          "hostUsers": {},
           "livenessProbe": {
             "failureThreshold": {},
             "initialDelaySeconds": {},
@@ -26666,6 +26901,7 @@
         "imagePullSecrets",
         "metricsServer.affinity",
         "metricsServer.dnsConfig",
+        "metricsServer.env",
         "metricsServer.nodeSelector",
         "metricsServer.tolerations",
         "networkPolicy.cilium.operator.extraEgressRules",
@@ -26675,9 +26911,12 @@
         "nodeSelector",
         "operator.affinity",
         "operator.dnsConfig",
+        "operator.env",
         "operator.extraContainers",
         "operator.extraInitContainers",
         "operator.nodeSelector",
+        "operator.outboundFilter",
+        "operator.serviceAccountTokens",
         "operator.tolerations",
         "permissions.operator.restrict.namesAllowList",
         "permissions.operator.restrict.serviceAccountTokenCreationRoles",
@@ -26744,13 +26983,14 @@
         "volumes.webhooks.extraVolumes",
         "webhooks.affinity",
         "webhooks.dnsConfig",
+        "webhooks.env",
         "webhooks.nodeSelector",
         "webhooks.tolerations"
       ],
       "dynamic": [],
-      "charts": ["<root>=keda@2.20.2"]
+      "charts": ["<root>=keda@2.21.2"]
     },
-    "https://kubernetes-sigs.github.io/headlamp/|headlamp|0.45.0": {
+    "https://kubernetes-sigs.github.io/headlamp/|headlamp|0.47.0": {
       "literal": {
         "affinity": {},
         "automountServiceAccountToken": {},
@@ -26761,8 +27001,12 @@
         },
         "config": {
           "baseURL": {},
+          "clusterAPI": {},
           "clusterInventory": {},
+          "dynamicClusterAllowedNetworks": {},
+          "dynamicClusterAllowedPorts": {},
           "enableHelm": {},
+          "enableServiceProxy": {},
           "extraArgs": {},
           "inCluster": {},
           "inClusterContextName": {},
@@ -26773,6 +27017,14 @@
           "podDebugImage": {},
           "serviceAccountTokenPath": {},
           "sessionTTL": {},
+          "settings": {
+            "defaults": {
+              "plugins": {
+                "@kinvolk/headlamp-pod-counter": {},
+                "change-logo": {}
+              }
+            }
+          },
           "staticPlugins": {},
           "tlsCertPath": {},
           "tlsKeyPath": {},
@@ -26780,6 +27032,7 @@
           "watchPlugins": {}
         },
         "deploymentAnnotations": {},
+        "deploymentLabels": {},
         "env": {},
         "extraContainers": {},
         "extraManifests": {},
@@ -26824,6 +27077,7 @@
         },
         "pluginsManager": {
           "baseImage": {},
+          "config": {},
           "configContent": {},
           "configFile": {},
           "enabled": {},
@@ -26845,6 +27099,7 @@
         "priorityClassName": {},
         "probes": {
           "livenessProbe": {
+            "custom": {},
             "failureThreshold": {},
             "initialDelaySeconds": {},
             "periodSeconds": {},
@@ -26852,6 +27107,7 @@
             "timeoutSeconds": {}
           },
           "readinessProbe": {
+            "custom": {},
             "failureThreshold": {},
             "initialDelaySeconds": {},
             "periodSeconds": {},
@@ -26888,11 +27144,14 @@
       "open": [
         "affinity",
         "clusterRoleBinding.annotations",
+        "clusterRoleBinding.create",
+        "config.clusterAPI",
         "config.clusterInventory",
         "config.extraArgs",
         "config.oidc",
         "config.staticPlugins",
         "deploymentAnnotations",
+        "deploymentLabels",
         "env",
         "extraContainers",
         "extraManifests",
@@ -26913,7 +27172,7 @@
         "persistentVolumeClaim.accessModes",
         "persistentVolumeClaim.annotations",
         "persistentVolumeClaim.selector",
-        "pluginsManager.configContent",
+        "pluginsManager.config",
         "pluginsManager.env",
         "pluginsManager.resources",
         "pluginsManager.securityContext",
@@ -26921,6 +27180,8 @@
         "podAnnotations",
         "podLabels",
         "podSecurityContext",
+        "probes.livenessProbe.custom",
+        "probes.readinessProbe.custom",
         "resources",
         "securityContext",
         "service.annotations",
@@ -26934,9 +27195,9 @@
         "volumes"
       ],
       "dynamic": [],
-      "charts": ["<root>=headlamp@0.45.0"]
+      "charts": ["<root>=headlamp@0.47.0"]
     },
-    "https://kubernetes-sigs.github.io/node-feature-discovery/charts|node-feature-discovery|0.19.0": {
+    "https://kubernetes-sigs.github.io/node-feature-discovery/charts|node-feature-discovery|0.20.1": {
       "literal": {
         "checksumValuesOnly": {},
         "featureGates": {},
@@ -26986,6 +27247,7 @@
           "replicaCount": {},
           "resources": {},
           "revisionHistoryLimit": {},
+          "securityContext": {},
           "serviceAccount": {
             "annotations": {},
             "create": {},
@@ -27130,6 +27392,11 @@
           },
           "tolerations": {},
           "updateInterval": {},
+          "updateStrategy": {
+            "rollingUpdate": {
+              "maxUnavailable": {}
+            }
+          },
           "watchNamespace": {}
         },
         "worker": {
@@ -27202,6 +27469,7 @@
         "gc.nodeSelector",
         "gc.podSecurityContext",
         "gc.resources",
+        "gc.securityContext",
         "gc.serviceAccount.annotations",
         "gc.tolerations",
         "global",
@@ -27260,7 +27528,7 @@
         "worker.tolerations"
       ],
       "dynamic": [],
-      "charts": ["<root>=node-feature-discovery@0.19.0"]
+      "charts": ["<root>=node-feature-discovery@0.20.1"]
     },
     "https://nats-io.github.io/k8s/helm/charts/|nats|1.2.7": {
       "literal": {
@@ -27684,7 +27952,7 @@
       "dynamic": [],
       "charts": ["<root>=nats@1.2.7"]
     },
-    "https://nats-io.github.io/k8s/helm/charts/|nats|2.14.6": {
+    "https://nats-io.github.io/k8s/helm/charts/|nats|2.15.4": {
       "literal": {
         "config": {
           "cluster": {
@@ -28156,12 +28424,35 @@
         "statefulSet.patch"
       ],
       "dynamic": [],
-      "charts": ["<root>=nats@2.14.6"]
+      "charts": ["<root>=nats@2.15.4"]
     },
-    "https://open-policy-agent.github.io/gatekeeper/charts|gatekeeper|3.23.1": {
+    "https://open-policy-agent.github.io/gatekeeper/charts|gatekeeper|3.24.0": {
       "literal": {
         "additionalMutatingWebhookConfigsToRotateCerts": {},
         "additionalValidatingWebhookConfigsToRotateCerts": {},
+        "admission": {
+          "disableExportSidecar": {},
+          "exportSidecar": {
+            "env": {},
+            "image": {},
+            "imagePullPolicy": {},
+            "name": {},
+            "securityContext": {
+              "allowPrivilegeEscalation": {},
+              "capabilities": {
+                "drop": {}
+              },
+              "readOnlyRootFilesystem": {},
+              "runAsGroup": {},
+              "runAsNonRoot": {},
+              "runAsUser": {},
+              "seccompProfile": {
+                "type": {}
+              }
+            }
+          }
+        },
+        "admissionAuditAnnotationsIncludeSuccess": {},
         "admissionEventsInvolvedNamespace": {},
         "audit": {
           "affinity": {},
@@ -28281,8 +28572,11 @@
         "disableMutation": {},
         "disableValidatingWebhook": {},
         "disabledBuiltins": {},
+        "emitAdmissionAuditAnnotations": {},
         "emitAdmissionEvents": {},
         "emitAuditEvents": {},
+        "enableAdmissionViolationExport": {},
+        "enableAuditTrigger": {},
         "enableConnectOperations": {},
         "enableDeleteOperations": {},
         "enableExternalData": {},
@@ -28490,11 +28784,14 @@
         "validatingWebhookScope": {},
         "validatingWebhookSubResources": {},
         "validatingWebhookTimeoutSeconds": {},
-        "validatingWebhookURL": {}
+        "validatingWebhookURL": {},
+        "vapGenerationMode": {}
       },
       "open": [
         "additionalMutatingWebhookConfigsToRotateCerts",
         "additionalValidatingWebhookConfigsToRotateCerts",
+        "admission.exportSidecar.env",
+        "admission.exportSidecar.securityContext.capabilities.drop",
         "audit.affinity",
         "audit.exportSidecar",
         "audit.exportVolume",
@@ -28577,9 +28874,9 @@
         "validatingWebhookSubResources"
       ],
       "dynamic": [],
-      "charts": ["<root>=gatekeeper@3.23.1"]
+      "charts": ["<root>=gatekeeper@3.24.0"]
     },
-    "https://openbao.github.io/openbao-helm|openbao|0.29.4": {
+    "https://openbao.github.io/openbao-helm|openbao|0.30.9": {
       "literal": {
         "csi": {
           "agent": {
@@ -28696,7 +28993,8 @@
           "serviceIPFamilyPolicy": {},
           "serviceNodePort": {},
           "serviceType": {},
-          "targetPort": {}
+          "targetPort": {},
+          "trafficDistribution": {}
         }
       },
       "open": [
@@ -28735,9 +29033,9 @@
         "ui.serviceIPFamilies"
       ],
       "dynamic": ["server"],
-      "charts": ["<root>=openbao@0.29.4"]
+      "charts": ["<root>=openbao@0.30.9"]
     },
-    "https://opensearch-project.github.io/helm-charts/|opensearch|3.8.0": {
+    "https://opensearch-project.github.io/helm-charts/|opensearch|3.11.0": {
       "literal": {
         "antiAffinity": {},
         "antiAffinityTopologyKey": {},
@@ -28964,9 +29262,9 @@
         "topologySpreadConstraints"
       ],
       "dynamic": [],
-      "charts": ["<root>=opensearch@3.8.0"]
+      "charts": ["<root>=opensearch@3.11.0"]
     },
-    "https://otwld.github.io/ollama-helm/|ollama|1.79.0": {
+    "https://otwld.github.io/ollama-helm/|ollama|1.98.0": {
       "literal": {
         "affinity": {},
         "autoscaling": {
@@ -29182,7 +29480,7 @@
         "volumes"
       ],
       "dynamic": [],
-      "charts": ["<root>=ollama@1.79.0"]
+      "charts": ["<root>=ollama@1.98.0"]
     },
     "https://prometheus-community.github.io/helm-charts|kube-prometheus-stack|88.6.3": {
       "literal": {
@@ -32342,10 +32640,11 @@
         "prometheus-windows-exporter=prometheus-windows-exporter@0.12.8"
       ]
     },
-    "https://seaweedfs.github.io/seaweedfs/helm|seaweedfs|4.45.0": {
+    "https://seaweedfs.github.io/seaweedfs/helm|seaweedfs|4.59.0": {
       "literal": {
         "admin": {
           "affinity": {},
+          "allowInsecureBind": {},
           "annotations": {},
           "containerSecurityContext": {},
           "data": {
@@ -32354,7 +32653,8 @@
             "hostPathPrefix": {},
             "size": {},
             "storageClass": {},
-            "type": {}
+            "type": {},
+            "volumeAttributesClassName": {}
           },
           "dataDir": {},
           "enabled": {},
@@ -32363,17 +32663,28 @@
           "extraVolumeMounts": {},
           "extraVolumes": {},
           "grpcPort": {},
+          "httpRoute": {
+            "annotations": {},
+            "enabled": {},
+            "hostnames": {},
+            "labels": {},
+            "parentRefs": {},
+            "rules": {}
+          },
           "imageOverride": {},
           "ingress": {
             "annotations": {},
             "className": {},
             "enabled": {},
             "host": {},
+            "labels": {},
             "path": {},
             "pathType": {},
             "tls": {}
           },
           "initContainers": {},
+          "ip": {},
+          "legacyPort": {},
           "livenessProbe": {
             "enabled": {},
             "failureThreshold": {},
@@ -32393,7 +32704,8 @@
             "hostPathPrefix": {},
             "size": {},
             "storageClass": {},
-            "type": {}
+            "type": {},
+            "volumeAttributesClassName": {}
           },
           "masters": {},
           "nodeSelector": {},
@@ -32455,7 +32767,8 @@
             "hostPathPrefix": {},
             "size": {},
             "storageClass": {},
-            "type": {}
+            "type": {},
+            "volumeAttributesClassName": {}
           },
           "dataCenter": {},
           "disableHttp": {},
@@ -32517,15 +32830,16 @@
           "s3": {
             "auditLogConfig": {},
             "createBuckets": {},
-            "createBucketsHook": {
-              "resources": {}
-            },
+            "createBucketsHook": {},
             "domainName": {},
             "enableAuth": {},
             "enabled": {},
             "existingConfigSecret": {},
             "httpsPort": {},
+            "mqBroker": {},
+            "mqBrokerPort": {},
             "port": {},
+            "preStopSeconds": {},
             "trafficDistribution": {}
           },
           "schedulerName": {},
@@ -32581,6 +32895,7 @@
           "keySize": {},
           "renewBefore": {}
         },
+        "commonLabels": {},
         "cosi": {
           "affinity": {},
           "bucketClassName": {},
@@ -32625,7 +32940,8 @@
             "hostPathPrefix": {},
             "size": {},
             "storageClass": {},
-            "type": {}
+            "type": {},
+            "volumeAttributesClassName": {}
           },
           "dataCenter": {},
           "dbInitConfigName": {},
@@ -32654,6 +32970,14 @@
           "extraVolumes": {},
           "filerGroup": {},
           "grpcPort": {},
+          "httpRoute": {
+            "annotations": {},
+            "enabled": {},
+            "hostnames": {},
+            "labels": {},
+            "parentRefs": {},
+            "rules": {}
+          },
           "imageOverride": {},
           "ingresses": {
             "grpc": {
@@ -32670,6 +32994,7 @@
               "enabled": {},
               "entryPoint": {},
               "host": {},
+              "labels": {},
               "path": {},
               "pathType": {},
               "tls": {}
@@ -32679,6 +33004,7 @@
               "className": {},
               "enabled": {},
               "host": {},
+              "labels": {},
               "path": {},
               "pathType": {},
               "tls": {}
@@ -32708,7 +33034,8 @@
             "hostPathPrefix": {},
             "size": {},
             "storageClass": {},
-            "type": {}
+            "type": {},
+            "volumeAttributesClassName": {}
           },
           "maxMB": {},
           "metricsIp": {},
@@ -32737,33 +33064,39 @@
             },
             "timeoutSeconds": {}
           },
-          "redirectOnRead": {},
           "replicas": {},
           "resources": {},
           "restartPolicy": {},
           "s3": {
             "auditLogConfig": {},
-            "createBuckets": {},
-            "createBucketsHook": {
+            "configReloader": {
+              "enabled": {},
               "resources": {}
             },
+            "createBuckets": {},
+            "createBucketsHook": {},
             "domainName": {},
             "enableAuth": {},
             "enabled": {},
             "existingConfigSecret": {},
             "httpsPort": {},
+            "mqBroker": {},
+            "mqBrokerPort": {},
             "port": {},
+            "preStopSeconds": {},
             "trafficDistribution": {}
           },
           "schedulerName": {},
           "secretExtraEnvironmentVars": {},
           "serviceAccountName": {},
+          "shareProcessNamespace": {},
           "sidecars": {},
           "storage": {},
           "storageClass": {},
           "tolerations": {},
           "topologySpreadConstraints": {},
-          "updatePartition": {}
+          "updatePartition": {},
+          "volumeAttributesClassName": {}
         },
         "fullnameOverride": {},
         "global": {},
@@ -32783,7 +33116,8 @@
             "hostPathPrefix": {},
             "size": {},
             "storageClass": {},
-            "type": {}
+            "type": {},
+            "volumeAttributesClassName": {}
           },
           "defaultReplication": {},
           "disableHttp": {},
@@ -32801,12 +33135,21 @@
           "garbageThreshold": {},
           "grpcPort": {},
           "heartbeatInterval": {},
+          "httpRoute": {
+            "annotations": {},
+            "enabled": {},
+            "hostnames": {},
+            "labels": {},
+            "parentRefs": {},
+            "rules": {}
+          },
           "imageOverride": {},
           "ingress": {
             "annotations": {},
             "className": {},
             "enabled": {},
             "host": {},
+            "labels": {},
             "path": {},
             "pathType": {},
             "tls": {}
@@ -32832,7 +33175,8 @@
             "hostPathPrefix": {},
             "size": {},
             "storageClass": {},
-            "type": {}
+            "type": {},
+            "volumeAttributesClassName": {}
           },
           "metricsIntervalSec": {},
           "metricsIp": {},
@@ -32872,6 +33216,7 @@
           "volumeSizeLimitMB": {}
         },
         "nameOverride": {},
+        "namespaceOverride": {},
         "networkPolicy": {},
         "path": {
           "to": {
@@ -32887,11 +33232,13 @@
           "annotations": {},
           "auditLogConfig": {},
           "bindAddress": {},
-          "containerSecurityContext": {},
-          "createBuckets": {},
-          "createBucketsHook": {
+          "configReloader": {
+            "enabled": {},
             "resources": {}
           },
+          "containerSecurityContext": {},
+          "createBuckets": {},
+          "createBucketsHook": {},
           "credentials": {},
           "domainName": {},
           "enableAuth": {},
@@ -32901,12 +33248,21 @@
           "extraEnvironmentVars": {},
           "extraVolumeMounts": {},
           "extraVolumes": {},
+          "httpRoute": {
+            "annotations": {},
+            "enabled": {},
+            "hostnames": {},
+            "labels": {},
+            "parentRefs": {},
+            "rules": {}
+          },
           "httpsPort": {},
           "icebergIngress": {
             "annotations": {},
             "className": {},
             "enabled": {},
             "host": {},
+            "labels": {},
             "path": {},
             "pathType": {},
             "tls": {}
@@ -32918,6 +33274,7 @@
             "className": {},
             "enabled": {},
             "host": {},
+            "labels": {},
             "path": {},
             "pathType": {},
             "tls": {}
@@ -32929,12 +33286,14 @@
             "className": {},
             "enabled": {},
             "host": {},
+            "labels": {},
             "path": {},
             "pathType": {},
             "tls": {}
           },
           "lancePort": {},
           "legacySecretName": {},
+          "lifecycle": {},
           "livenessProbe": {
             "enabled": {},
             "failureThreshold": {},
@@ -32955,11 +33314,14 @@
             "type": {}
           },
           "metricsPort": {},
+          "mqBroker": {},
+          "mqBrokerPort": {},
           "nodeSelector": {},
           "podAnnotations": {},
           "podLabels": {},
           "podSecurityContext": {},
           "port": {},
+          "preStopSeconds": {},
           "priorityClassName": {},
           "readinessProbe": {
             "enabled": {},
@@ -32986,11 +33348,14 @@
             "type": {}
           },
           "serviceAccountName": {},
+          "shareProcessNamespace": {},
           "sidecars": {},
+          "terminationGracePeriodSeconds": {},
           "tlsSecret": {},
           "tolerations": {},
           "topologySpreadConstraints": {},
-          "trafficDistribution": {}
+          "trafficDistribution": {},
+          "updateStrategy": {}
         },
         "sftp": {
           "affinity": {},
@@ -33064,6 +33429,46 @@
           "topologySpreadConstraints": {},
           "trustedUserCAKeys": {}
         },
+        "vector": {
+          "affinity": {
+            "nodeAffinity": {
+              "requiredDuringSchedulingIgnoredDuringExecution": {
+                "nodeSelectorTerms": {}
+              }
+            }
+          },
+          "annotations": {},
+          "bucketHook": {},
+          "containerSecurityContext": {
+            "allowPrivilegeEscalation": {},
+            "capabilities": {
+              "drop": {}
+            },
+            "enabled": {}
+          },
+          "createBuckets": {},
+          "enabled": {},
+          "extraArgs": {},
+          "extraEnvironmentVars": {},
+          "imageOverride": {},
+          "masters": {},
+          "metricsPort": {},
+          "nodeSelector": {
+            "kubernetes": {
+              "io/os": {}
+            }
+          },
+          "podAnnotations": {},
+          "podLabels": {},
+          "podSecurityContext": {},
+          "port": {},
+          "replicas": {},
+          "resources": {},
+          "serviceMonitor": {
+            "annotations": {}
+          },
+          "tolerations": {}
+        },
         "volume": {
           "affinity": {},
           "annotations": {},
@@ -33082,6 +33487,14 @@
           "extraVolumes": {},
           "fileSizeLimitMB": {},
           "grpcPort": {},
+          "httpRoute": {
+            "annotations": {},
+            "enabled": {},
+            "hostnames": {},
+            "labels": {},
+            "parentRefs": {},
+            "rules": {}
+          },
           "id": {},
           "idx": {},
           "idxVolMoveResources": {},
@@ -33101,11 +33514,13 @@
             "className": {},
             "enabled": {},
             "host": {},
+            "labels": {},
             "path": {},
             "pathType": {},
             "tls": {}
           },
           "initContainers": {},
+          "internalTrafficPolicy": {},
           "ipBind": {},
           "livenessProbe": {
             "enabled": {},
@@ -33148,8 +33563,11 @@
           },
           "replicas": {},
           "resizeHook": {
+            "affinity": {},
             "enabled": {},
-            "image": {}
+            "image": {},
+            "nodeSelector": {},
+            "tolerations": {}
           },
           "resources": {},
           "restartPolicy": {},
@@ -33181,6 +33599,7 @@
           "initContainers": {},
           "jobType": {},
           "lanceMetricsPort": {},
+          "lanceResources": {},
           "livenessProbe": {
             "enabled": {},
             "failureThreshold": {},
@@ -33206,7 +33625,6 @@
           "maxExecute": {},
           "metricsIp": {},
           "metricsPort": {},
-          "namespaceUrl": {},
           "nodeSelector": {},
           "podAnnotations": {},
           "podLabels": {},
@@ -33259,10 +33677,17 @@
         "admin.extraEnvironmentVars",
         "admin.extraVolumeMounts",
         "admin.extraVolumes",
+        "admin.httpRoute.annotations",
+        "admin.httpRoute.hostnames",
+        "admin.httpRoute.labels",
+        "admin.httpRoute.parentRefs",
+        "admin.httpRoute.rules",
         "admin.imageOverride",
         "admin.ingress.annotations",
+        "admin.ingress.labels",
         "admin.ingress.tls",
         "admin.initContainers",
+        "admin.ip",
         "admin.logs.annotations",
         "admin.nodeSelector",
         "admin.podAnnotations",
@@ -33296,10 +33721,11 @@
         "allInOne.podSecurityContext",
         "allInOne.s3.auditLogConfig",
         "allInOne.s3.createBuckets",
-        "allInOne.s3.createBucketsHook.resources",
+        "allInOne.s3.createBucketsHook",
         "allInOne.s3.domainName",
         "allInOne.s3.httpsPort",
         "allInOne.s3.port",
+        "allInOne.s3.preStopSeconds",
         "allInOne.secretExtraEnvironmentVars",
         "allInOne.service.annotations",
         "allInOne.service.loadBalancerSourceRanges",
@@ -33319,6 +33745,7 @@
         "allInOne.topologySpreadConstraints",
         "certificates.dnsNames",
         "certificates.ipAddresses",
+        "commonLabels",
         "cosi.affinity",
         "cosi.bucketClassParameters",
         "cosi.containerSecurityContext",
@@ -33337,9 +33764,16 @@
         "filer.extraArgs",
         "filer.extraVolumeMounts",
         "filer.extraVolumes",
+        "filer.httpRoute.annotations",
+        "filer.httpRoute.hostnames",
+        "filer.httpRoute.labels",
+        "filer.httpRoute.parentRefs",
+        "filer.httpRoute.rules",
         "filer.imageOverride",
+        "filer.ingresses.grpc.labels",
         "filer.ingresses.grpc.tls",
         "filer.ingresses.http.annotations",
+        "filer.ingresses.http.labels",
         "filer.ingresses.http.tls",
         "filer.initContainers",
         "filer.nodeSelector",
@@ -33349,10 +33783,13 @@
         "filer.podSecurityContext",
         "filer.resources",
         "filer.s3.auditLogConfig",
+        "filer.s3.configReloader.resources",
         "filer.s3.createBuckets",
-        "filer.s3.createBucketsHook.resources",
+        "filer.s3.createBucketsHook",
         "filer.s3.enableAuth",
         "filer.s3.existingConfigSecret",
+        "filer.s3.port",
+        "filer.s3.preStopSeconds",
         "filer.secretExtraEnvironmentVars",
         "filer.sidecars",
         "filer.tolerations",
@@ -33365,8 +33802,14 @@
         "master.extraArgs",
         "master.extraVolumeMounts",
         "master.extraVolumes",
+        "master.httpRoute.annotations",
+        "master.httpRoute.hostnames",
+        "master.httpRoute.labels",
+        "master.httpRoute.parentRefs",
+        "master.httpRoute.rules",
         "master.imageOverride",
         "master.ingress.annotations",
+        "master.ingress.labels",
         "master.ingress.tls",
         "master.initContainers",
         "master.nodeSelector",
@@ -33383,30 +33826,43 @@
         "s3.affinity",
         "s3.annotations",
         "s3.auditLogConfig",
+        "s3.configReloader.resources",
         "s3.containerSecurityContext",
         "s3.createBuckets",
-        "s3.createBucketsHook.resources",
+        "s3.createBucketsHook",
         "s3.credentials",
         "s3.enableAuth",
+        "s3.enabled",
         "s3.existingConfigSecret",
         "s3.extraArgs",
         "s3.extraVolumeMounts",
         "s3.extraVolumes",
+        "s3.httpRoute.annotations",
+        "s3.httpRoute.hostnames",
+        "s3.httpRoute.labels",
+        "s3.httpRoute.parentRefs",
+        "s3.httpRoute.rules",
         "s3.icebergIngress.annotations",
         "s3.icebergIngress.host",
+        "s3.icebergIngress.labels",
         "s3.icebergIngress.tls",
         "s3.imageOverride",
         "s3.ingress.annotations",
         "s3.ingress.host",
+        "s3.ingress.labels",
         "s3.ingress.tls",
         "s3.initContainers",
         "s3.lanceIngress.annotations",
         "s3.lanceIngress.host",
+        "s3.lanceIngress.labels",
         "s3.lanceIngress.tls",
+        "s3.lifecycle",
         "s3.nodeSelector",
         "s3.podAnnotations",
         "s3.podLabels",
         "s3.podSecurityContext",
+        "s3.port",
+        "s3.preStopSeconds",
         "s3.resources",
         "s3.service.loadBalancerSourceRanges",
         "s3.service.nodePorts",
@@ -33415,6 +33871,7 @@
         "s3.tolerations",
         "s3.topologySpreadConstraints",
         "s3.trafficDistribution",
+        "s3.updateStrategy",
         "sftp.affinity",
         "sftp.annotations",
         "sftp.authMethods",
@@ -33437,13 +33894,32 @@
         "sftp.tolerations",
         "sftp.topologySpreadConstraints",
         "sftp.trustedUserCAKeys",
+        "vector.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms",
+        "vector.annotations",
+        "vector.bucketHook",
+        "vector.containerSecurityContext.capabilities.drop",
+        "vector.createBuckets",
+        "vector.extraArgs",
+        "vector.extraEnvironmentVars",
+        "vector.podAnnotations",
+        "vector.podLabels",
+        "vector.podSecurityContext",
+        "vector.resources",
+        "vector.serviceMonitor.annotations",
+        "vector.tolerations",
         "volume.annotations",
         "volume.containerSecurityContext",
         "volume.dataDirs",
         "volume.extraArgs",
+        "volume.httpRoute.annotations",
+        "volume.httpRoute.hostnames",
+        "volume.httpRoute.labels",
+        "volume.httpRoute.parentRefs",
+        "volume.httpRoute.rules",
         "volume.idx",
         "volume.idxVolMoveResources",
         "volume.imageOverride",
+        "volume.ingress.labels",
         "volume.logs",
         "volume.podAnnotations",
         "volume.podLabels",
@@ -33460,6 +33936,7 @@
         "worker.extraVolumes",
         "worker.imageOverride",
         "worker.initContainers",
+        "worker.lanceResources",
         "worker.nodeSelector",
         "worker.podAnnotations",
         "worker.podLabels",
@@ -33470,7 +33947,7 @@
         "worker.topologySpreadConstraints"
       ],
       "dynamic": [],
-      "charts": ["<root>=seaweedfs@4.45.0"]
+      "charts": ["<root>=seaweedfs@4.59.0"]
     },
     "https://spiffe.github.io/helm-charts-hardened/|spire-crds|0.6.1": {
       "literal": {
@@ -35255,7 +35732,7 @@
       "dynamic": ["auth.aclUsers"],
       "charts": ["<root>=valkey@0.12.0"]
     },
-    "https://weaviate.github.io/weaviate-helm|weaviate|17.8.3": {
+    "https://weaviate.github.io/weaviate-helm|weaviate|17.9.1": {
       "literal": {
         "affinity": {
           "podAntiAffinity": {
@@ -35410,6 +35887,10 @@
           "generative-databricks": {
             "enabled": {},
             "token": {}
+          },
+          "generative-digitalocean": {
+            "apiKey": {},
+            "enabled": {}
           },
           "generative-friendliai": {
             "enabled": {},
@@ -35676,11 +36157,19 @@
             "apiKey": {},
             "enabled": {}
           },
+          "reranker-digitalocean": {
+            "apiKey": {},
+            "enabled": {}
+          },
           "reranker-jinaai": {
             "apiKey": {},
             "enabled": {}
           },
           "reranker-nvidia": {
+            "apiKey": {},
+            "enabled": {}
+          },
+          "reranker-openai": {
             "apiKey": {},
             "enabled": {}
           },
@@ -35719,6 +36208,10 @@
             },
             "tag": {},
             "tolerations": {}
+          },
+          "reranker-typesafeai": {
+            "apiKey": {},
+            "enabled": {}
           },
           "reranker-voyageai": {
             "apiKey": {},
@@ -36352,7 +36845,7 @@
         "updateStrategy"
       ],
       "dynamic": ["livenessProbe.probe", "readinessProbe.probe", "startupProbe.probe"],
-      "charts": ["<root>=weaviate@17.8.3"]
+      "charts": ["<root>=weaviate@17.9.1"]
     }
   },
   "entries": [
@@ -36369,65 +36862,65 @@
     {
       "appId": "full-ai-cluster/alloy",
       "chart": "alloy",
-      "targetRevision": "1.12.1",
+      "targetRevision": "1.17.0",
       "repoURL": "https://grafana.github.io/helm-charts",
-      "chartKey": "https://grafana.github.io/helm-charts|alloy|1.12.1"
+      "chartKey": "https://grafana.github.io/helm-charts|alloy|1.17.0"
     },
     {
       "appId": "full-ai-cluster/arc-controller",
       "chart": "gha-runner-scale-set-controller",
-      "targetRevision": "0.14.2",
+      "targetRevision": "0.15.1",
       "repoURL": "ghcr.io/actions/actions-runner-controller-charts",
-      "chartKey": "ghcr.io/actions/actions-runner-controller-charts|gha-runner-scale-set-controller|0.14.2"
+      "chartKey": "ghcr.io/actions/actions-runner-controller-charts|gha-runner-scale-set-controller|0.15.1"
     },
     {
       "appId": "full-ai-cluster/arc-runner-set",
       "chart": "gha-runner-scale-set",
-      "targetRevision": "0.14.2",
+      "targetRevision": "0.15.1",
       "repoURL": "ghcr.io/actions/actions-runner-controller-charts",
-      "chartKey": "ghcr.io/actions/actions-runner-controller-charts|gha-runner-scale-set|0.14.2"
+      "chartKey": "ghcr.io/actions/actions-runner-controller-charts|gha-runner-scale-set|0.15.1"
     },
     {
       "appId": "full-ai-cluster/argo-rollouts",
       "chart": "argo-rollouts",
-      "targetRevision": "2.43.0",
+      "targetRevision": "2.44.2",
       "repoURL": "https://argoproj.github.io/argo-helm",
-      "chartKey": "https://argoproj.github.io/argo-helm|argo-rollouts|2.43.0"
+      "chartKey": "https://argoproj.github.io/argo-helm|argo-rollouts|2.44.2"
     },
     {
       "appId": "full-ai-cluster/argo-workflows",
       "chart": "argo-workflows",
-      "targetRevision": "2.0.4",
+      "targetRevision": "2.0.23",
       "repoURL": "https://argoproj.github.io/argo-helm",
-      "chartKey": "https://argoproj.github.io/argo-helm|argo-workflows|2.0.4"
+      "chartKey": "https://argoproj.github.io/argo-helm|argo-workflows|2.0.23"
     },
     {
       "appId": "full-ai-cluster/argocd",
       "chart": "argo-cd",
-      "targetRevision": "10.8.0",
+      "targetRevision": "10.20.14",
       "repoURL": "https://argoproj.github.io/argo-helm",
-      "chartKey": "https://argoproj.github.io/argo-helm|argo-cd|10.8.0"
+      "chartKey": "https://argoproj.github.io/argo-helm|argo-cd|10.20.14"
     },
     {
       "appId": "full-ai-cluster/bootstrap/argocd",
       "chart": "argo-cd",
-      "targetRevision": "10.8.0",
+      "targetRevision": "10.20.14",
       "repoURL": "https://argoproj.github.io/argo-helm",
-      "chartKey": "https://argoproj.github.io/argo-helm|argo-cd|10.8.0"
+      "chartKey": "https://argoproj.github.io/argo-helm|argo-cd|10.20.14"
     },
     {
       "appId": "full-ai-cluster/bootstrap/cert-manager",
       "chart": "cert-manager",
-      "targetRevision": "v1.21.1",
+      "targetRevision": "v1.22.0",
       "repoURL": "https://charts.jetstack.io",
-      "chartKey": "https://charts.jetstack.io|cert-manager|v1.21.1"
+      "chartKey": "https://charts.jetstack.io|cert-manager|v1.22.0"
     },
     {
       "appId": "full-ai-cluster/bootstrap/cilium",
       "chart": "cilium",
-      "targetRevision": "1.20.1",
+      "targetRevision": "1.20.6",
       "repoURL": "https://helm.cilium.io",
-      "chartKey": "https://helm.cilium.io|cilium|1.20.1"
+      "chartKey": "https://helm.cilium.io|cilium|1.20.6"
     },
     {
       "appId": "full-ai-cluster/bootstrap/external-secrets",
@@ -36453,9 +36946,9 @@
     {
       "appId": "full-ai-cluster/bootstrap/trust-manager",
       "chart": "trust-manager",
-      "targetRevision": "v0.24.0",
+      "targetRevision": "v0.26.0",
       "repoURL": "https://charts.jetstack.io",
-      "chartKey": "https://charts.jetstack.io|trust-manager|v0.24.0"
+      "chartKey": "https://charts.jetstack.io|trust-manager|v0.26.0"
     },
     {
       "appId": "full-ai-cluster/cdi",
@@ -36470,16 +36963,16 @@
     {
       "appId": "full-ai-cluster/cert-manager",
       "chart": "cert-manager",
-      "targetRevision": "v1.21.1",
+      "targetRevision": "v1.22.0",
       "repoURL": "https://charts.jetstack.io",
-      "chartKey": "https://charts.jetstack.io|cert-manager|v1.21.1"
+      "chartKey": "https://charts.jetstack.io|cert-manager|v1.22.0"
     },
     {
       "appId": "full-ai-cluster/cilium",
       "chart": "cilium",
-      "targetRevision": "1.20.1",
+      "targetRevision": "1.20.6",
       "repoURL": "https://helm.cilium.io/",
-      "chartKey": "https://helm.cilium.io/|cilium|1.20.1"
+      "chartKey": "https://helm.cilium.io/|cilium|1.20.6"
     },
     {
       "appId": "full-ai-cluster/cilium-lb-ipam",
@@ -36494,9 +36987,9 @@
     {
       "appId": "full-ai-cluster/cloudnativepg",
       "chart": "cloudnative-pg",
-      "targetRevision": "0.29.0",
+      "targetRevision": "0.30.0",
       "repoURL": "https://cloudnative-pg.github.io/charts",
-      "chartKey": "https://cloudnative-pg.github.io/charts|cloudnative-pg|0.29.0"
+      "chartKey": "https://cloudnative-pg.github.io/charts|cloudnative-pg|0.30.0"
     },
     {
       "appId": "full-ai-cluster/cluster-hygiene",
@@ -36511,9 +37004,9 @@
     {
       "appId": "full-ai-cluster/cnpg-barman-cloud",
       "chart": "plugin-barman-cloud",
-      "targetRevision": "0.8.1",
+      "targetRevision": "0.9.0",
       "repoURL": "https://cloudnative-pg.github.io/charts",
-      "chartKey": "https://cloudnative-pg.github.io/charts|plugin-barman-cloud|0.8.1"
+      "chartKey": "https://cloudnative-pg.github.io/charts|plugin-barman-cloud|0.9.0"
     },
     {
       "appId": "full-ai-cluster/cockroachdb",
@@ -36525,9 +37018,9 @@
     {
       "appId": "full-ai-cluster/dapr",
       "chart": "dapr",
-      "targetRevision": "1.18.3",
+      "targetRevision": "1.19.3",
       "repoURL": "https://dapr.github.io/helm-charts/",
-      "chartKey": "https://dapr.github.io/helm-charts/|dapr|1.18.3"
+      "chartKey": "https://dapr.github.io/helm-charts/|dapr|1.19.3"
     },
     {
       "appId": "full-ai-cluster/deepseek-coder",
@@ -36549,9 +37042,9 @@
     {
       "appId": "full-ai-cluster/forgejo",
       "chart": "forgejo",
-      "targetRevision": "17.1.5",
+      "targetRevision": "17.3.5",
       "repoURL": "code.forgejo.org/forgejo-helm",
-      "chartKey": "code.forgejo.org/forgejo-helm|forgejo|17.1.5"
+      "chartKey": "code.forgejo.org/forgejo-helm|forgejo|17.3.5"
     },
     {
       "appId": "full-ai-cluster/game-hosting/gmod",
@@ -36566,9 +37059,9 @@
     {
       "appId": "full-ai-cluster/gitlab",
       "chart": "gitlab",
-      "targetRevision": "10.4.1",
+      "targetRevision": "10.7.0",
       "repoURL": "https://charts.gitlab.io/",
-      "chartKey": "https://charts.gitlab.io/|gitlab|10.4.1"
+      "chartKey": "https://charts.gitlab.io/|gitlab|10.7.0"
     },
     {
       "appId": "full-ai-cluster/hat-system",
@@ -36583,9 +37076,9 @@
     {
       "appId": "full-ai-cluster/headlamp",
       "chart": "headlamp",
-      "targetRevision": "0.45.0",
+      "targetRevision": "0.47.0",
       "repoURL": "https://kubernetes-sigs.github.io/headlamp/",
-      "chartKey": "https://kubernetes-sigs.github.io/headlamp/|headlamp|0.45.0"
+      "chartKey": "https://kubernetes-sigs.github.io/headlamp/|headlamp|0.47.0"
     },
     {
       "appId": "full-ai-cluster/headscale",
@@ -36607,9 +37100,9 @@
     {
       "appId": "full-ai-cluster/keda",
       "chart": "keda",
-      "targetRevision": "2.20.2",
+      "targetRevision": "2.21.2",
       "repoURL": "https://kedacore.github.io/charts",
-      "chartKey": "https://kedacore.github.io/charts|keda|2.20.2"
+      "chartKey": "https://kedacore.github.io/charts|keda|2.21.2"
     },
     {
       "appId": "full-ai-cluster/kube-prometheus-stack",
@@ -36638,58 +37131,58 @@
     {
       "appId": "full-ai-cluster/longhorn",
       "chart": "longhorn",
-      "targetRevision": "1.12.1",
+      "targetRevision": "1.13.1",
       "repoURL": "https://charts.longhorn.io",
-      "chartKey": "https://charts.longhorn.io|longhorn|1.12.1"
+      "chartKey": "https://charts.longhorn.io|longhorn|1.13.1"
     },
     {
       "appId": "full-ai-cluster/mimir",
       "chart": "mimir-distributed",
-      "targetRevision": "6.2.0",
+      "targetRevision": "6.2.3",
       "repoURL": "https://grafana.github.io/helm-charts",
-      "chartKey": "https://grafana.github.io/helm-charts|mimir-distributed|6.2.0"
+      "chartKey": "https://grafana.github.io/helm-charts|mimir-distributed|6.2.3"
     },
     {
       "appId": "full-ai-cluster/nats",
       "chart": "nats",
-      "targetRevision": "2.14.6",
+      "targetRevision": "2.15.4",
       "repoURL": "https://nats-io.github.io/k8s/helm/charts/",
-      "chartKey": "https://nats-io.github.io/k8s/helm/charts/|nats|2.14.6"
+      "chartKey": "https://nats-io.github.io/k8s/helm/charts/|nats|2.15.4"
     },
     {
       "appId": "full-ai-cluster/node-feature-discovery",
       "chart": "node-feature-discovery",
-      "targetRevision": "0.19.0",
+      "targetRevision": "0.20.1",
       "repoURL": "https://kubernetes-sigs.github.io/node-feature-discovery/charts",
-      "chartKey": "https://kubernetes-sigs.github.io/node-feature-discovery/charts|node-feature-discovery|0.19.0"
+      "chartKey": "https://kubernetes-sigs.github.io/node-feature-discovery/charts|node-feature-discovery|0.20.1"
     },
     {
       "appId": "full-ai-cluster/ollama",
       "chart": "ollama",
-      "targetRevision": "1.79.0",
+      "targetRevision": "1.98.0",
       "repoURL": "https://otwld.github.io/ollama-helm/",
-      "chartKey": "https://otwld.github.io/ollama-helm/|ollama|1.79.0"
+      "chartKey": "https://otwld.github.io/ollama-helm/|ollama|1.98.0"
     },
     {
       "appId": "full-ai-cluster/open-policy-agent",
       "chart": "gatekeeper",
-      "targetRevision": "3.23.1",
+      "targetRevision": "3.24.0",
       "repoURL": "https://open-policy-agent.github.io/gatekeeper/charts",
-      "chartKey": "https://open-policy-agent.github.io/gatekeeper/charts|gatekeeper|3.23.1"
+      "chartKey": "https://open-policy-agent.github.io/gatekeeper/charts|gatekeeper|3.24.0"
     },
     {
       "appId": "full-ai-cluster/openbao",
       "chart": "openbao",
-      "targetRevision": "0.29.4",
+      "targetRevision": "0.30.9",
       "repoURL": "https://openbao.github.io/openbao-helm",
-      "chartKey": "https://openbao.github.io/openbao-helm|openbao|0.29.4"
+      "chartKey": "https://openbao.github.io/openbao-helm|openbao|0.30.9"
     },
     {
       "appId": "full-ai-cluster/opensearch",
       "chart": "opensearch",
-      "targetRevision": "3.8.0",
+      "targetRevision": "3.11.0",
       "repoURL": "https://opensearch-project.github.io/helm-charts/",
-      "chartKey": "https://opensearch-project.github.io/helm-charts/|opensearch|3.8.0"
+      "chartKey": "https://opensearch-project.github.io/helm-charts/|opensearch|3.11.0"
     },
     {
       "appId": "full-ai-cluster/orleans",
@@ -36704,9 +37197,9 @@
     {
       "appId": "full-ai-cluster/oz",
       "chart": "ziti-controller",
-      "targetRevision": "3.3.1",
+      "targetRevision": "3.4.2",
       "repoURL": "https://docs.openziti.io/helm-charts/",
-      "chartKey": "https://docs.openziti.io/helm-charts/|ziti-controller|3.3.1"
+      "chartKey": "https://docs.openziti.io/helm-charts/|ziti-controller|3.4.2"
     },
     {
       "appId": "full-ai-cluster/platform",
@@ -36748,16 +37241,16 @@
     {
       "appId": "full-ai-cluster/sealed-secrets",
       "chart": "sealed-secrets",
-      "targetRevision": "2.19.3",
+      "targetRevision": "2.22.0",
       "repoURL": "https://bitnami.github.io/sealed-secrets",
-      "chartKey": "https://bitnami.github.io/sealed-secrets|sealed-secrets|2.19.3"
+      "chartKey": "https://bitnami.github.io/sealed-secrets|sealed-secrets|2.22.0"
     },
     {
       "appId": "full-ai-cluster/seaweedfs",
       "chart": "seaweedfs",
-      "targetRevision": "4.45.0",
+      "targetRevision": "4.59.0",
       "repoURL": "https://seaweedfs.github.io/seaweedfs/helm",
-      "chartKey": "https://seaweedfs.github.io/seaweedfs/helm|seaweedfs|4.45.0"
+      "chartKey": "https://seaweedfs.github.io/seaweedfs/helm|seaweedfs|4.59.0"
     },
     {
       "appId": "full-ai-cluster/spire",
@@ -36800,9 +37293,9 @@
     {
       "appId": "full-ai-cluster/trust-manager",
       "chart": "trust-manager",
-      "targetRevision": "v0.24.0",
+      "targetRevision": "v0.26.0",
       "repoURL": "https://charts.jetstack.io",
-      "chartKey": "https://charts.jetstack.io|trust-manager|v0.24.0"
+      "chartKey": "https://charts.jetstack.io|trust-manager|v0.26.0"
     },
     {
       "appId": "full-ai-cluster/vllm",
@@ -36817,16 +37310,16 @@
     {
       "appId": "full-ai-cluster/weaviate",
       "chart": "weaviate",
-      "targetRevision": "17.8.3",
+      "targetRevision": "17.9.1",
       "repoURL": "https://weaviate.github.io/weaviate-helm",
-      "chartKey": "https://weaviate.github.io/weaviate-helm|weaviate|17.8.3"
+      "chartKey": "https://weaviate.github.io/weaviate-helm|weaviate|17.9.1"
     },
     {
       "appId": "infra/bootstrap/argocd",
       "chart": "argo-cd",
-      "targetRevision": "10.8.0",
+      "targetRevision": "10.20.14",
       "repoURL": "https://argoproj.github.io/argo-helm",
-      "chartKey": "https://argoproj.github.io/argo-helm|argo-cd|10.8.0"
+      "chartKey": "https://argoproj.github.io/argo-helm|argo-cd|10.20.14"
     }
   ]
 }
