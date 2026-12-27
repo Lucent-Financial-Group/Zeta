@@ -119,7 +119,7 @@ jobs:
 
       - name: HAPPY PATH — install rustup from the pin
         # `--default-toolchain none` keeps this lane about the INSTALLER, which is the only
-        # thing the pin covers. Downloading 1.99.0-beta.3 here would re-test rustup's own
+        # thing the pin covers. Downloading 1.101.0 here would re-test rustup's own
         # signature-checked toolchain fetch at several minutes a run. A stated limit of this
         # verification, not an oversight.
         run: |
