@@ -96,7 +96,7 @@
     "markdownlint-cli2": "0.25.0",
     "playwright": "1.66.1",
     "prettier": "3.10.3",
-    "prettier-plugin-toml": "3.0.2",
+    "prettier-plugin-toml": "4.1.0",
     "quantum-circuit": "0.9.252",
     "semver": "7.8.6",
     "stylelint": "17.16.0",
