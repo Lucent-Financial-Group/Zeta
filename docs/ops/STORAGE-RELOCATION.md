@@ -163,9 +163,13 @@ whose NIC carries more than one address confirm k3s will come back on the addres
    then a second `rsync -aHAXn --itemize-changes` pass that must print nothing, and equal file and byte counts.
 5. **Write the sentinel** (`echo <disk>/zeta-local-storage > /var/lib/zeta-local-storage.placed`; the path is the disk's
    mount point plus the subdirectory, **no trailing slash**), only after step 4 **and only if k3s is still stopped**
-   (`systemctl is-active k3s` inactive, no `containerd-shim` left). If the node rebooted since step 4, k3s restarted
-   on the root directory and the proof is stale: redo steps 3 and 4. From here a reboot is safe for the *storage*: the
-   unit finds the sentinel, re-places the copy, and refuses to start k3s if that disk is gone.
+   (`systemctl is-active k3s` inactive, no `containerd-shim` left). If the node rebooted **before** the sentinel was
+   written, k3s restarted on the root directory and the proof is stale: redo steps 3 and 4. If the node rebooted
+   **after** the sentinel was written (before step 6), the placement unit bind-mounted the copy over the old root
+   directory, hiding it and blocking `mv` — recover by stopping k3s + `k3s-killall.sh`, running
+   `umount /var/lib/zeta-local-storage` (verify `findmnt -M /var/lib/zeta-local-storage` is empty), then proceeding
+   with steps 6 and 7. From here a reboot is safe for the *storage*: the unit finds the sentinel, re-places the copy,
+   and refuses to start k3s if that disk is gone.
 6. **Move the old copy onto the data disk, not aside on root.** `mv /var/lib/zeta-local-storage
    <disk>/zeta-local-storage.pre-relocation`, then `mkdir /var/lib/zeta-local-storage`. Keeping it on root would
    leave the node as full as before and, on a node that was under DiskPressure, would keep k3s from scheduling
