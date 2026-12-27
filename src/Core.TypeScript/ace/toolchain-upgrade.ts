@@ -120,9 +120,38 @@ export function rewriteTargetFramework(xml: string, fromMajor: number, toMajor: 
 
 /** Replace `FROM .../<repo>:<oldTag>` or `pinned-refs` container tag for a given repo. */
 export function rewriteDockerRepoTag(text: string, repo: string, newTag: string): string {
-  const escaped = repo.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
-  const re = new RegExp(`(${escaped}:)([^\\s@]+)`, "gu");
-  return text.replace(re, `$1${newTag}`);
+  const needle = `${repo}:`;
+  let out = "";
+  let pos = 0;
+  while (pos < text.length) {
+    const hit = text.indexOf(needle, pos);
+    if (hit < 0) {
+      out += text.slice(pos);
+      break;
+    }
+    const prev = hit > 0 ? text[hit - 1] ?? "" : "";
+    const atBoundary = prev === "" || /\s/u.test(prev) || prev === "/" || prev === "=" || prev === '"' || prev === "'";
+    if (!atBoundary) {
+      out += text.slice(pos, hit + needle.length);
+      pos = hit + needle.length;
+      continue;
+    }
+    const tagStart = hit + needle.length;
+    let tagEnd = tagStart;
+    while (tagEnd < text.length) {
+      const ch = text[tagEnd] ?? "";
+      if (ch === "@" || /\s/u.test(ch)) break;
+      tagEnd++;
+    }
+    if (tagEnd === tagStart) {
+      out += text.slice(pos, tagStart);
+      pos = tagStart;
+      continue;
+    }
+    out += `${text.slice(pos, tagStart)}${newTag}`;
+    pos = tagEnd;
+  }
+  return out;
 }
 
 /** Replace a concrete runner label token in GitHub workflow YAML. */

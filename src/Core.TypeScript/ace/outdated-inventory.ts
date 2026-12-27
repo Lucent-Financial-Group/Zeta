@@ -370,10 +370,16 @@ export function parseDockerfileFromImages(text: string, source: string): PinnedD
   for (const raw of text.split("\n")) {
     const line = raw.trim();
     if (!/^FROM\s+/iu.test(line)) continue;
-    const m = /^FROM\s+(?:--[^\s]+\s+)*([^\s@:]+(?::[0-9]+)?(?:\/[^\s@:]+)*):([^\s@]+)/iu.exec(line);
-    if (m === null) continue;
-    const name = m[1] ?? "";
-    const tag = m[2] ?? "";
+    const tokens = line.split(/\s+/u);
+    let idx = 1;
+    while (idx < tokens.length && (tokens[idx] ?? "").startsWith("--")) idx++;
+    const imageSpec = tokens[idx] ?? "";
+    const withoutDigest = imageSpec.split("@")[0] ?? "";
+    const colon = withoutDigest.lastIndexOf(":");
+    const slash = withoutDigest.lastIndexOf("/");
+    if (colon <= 0 || colon < slash) continue;
+    const name = withoutDigest.slice(0, colon);
+    const tag = withoutDigest.slice(colon + 1);
     // Skip build-stage aliases / ARG interpolations
     if (name.length === 0 || tag.length === 0 || tag.includes("$")) continue;
     out.push({ ecosystem: "docker", name, current: tag, pinKind: "exact", source });
