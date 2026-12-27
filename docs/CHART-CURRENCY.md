@@ -4,7 +4,7 @@
 
 **As of:** 2026-12-27T20:36:00Z — the instant `published-chart-versions.json` was last refreshed. Every age below is measured against that instant, not against the moment you are reading this, so this file is byte-reproducible from committed data.
 
-**This is a report, never a gate.** Being behind is a standing condition, not a regression: 9 of 38 pins are behind upstream right now. A CI check on that would be red from birth and learned-to-ignore within a week. The blocking question — *does this pin resolve at all?* — is a different one and is answered on every PR by `src/Core.TypeScript/hygiene/audit-chart-target-revisions.ts`.
+**This is a report, never a gate.** Being behind is a standing condition, not a regression: 10 of 38 pins are behind upstream right now. A CI check on that would be red from birth and learned-to-ignore within a week. The blocking question — *does this pin resolve at all?* — is a different one and is answered on every PR by `src/Core.TypeScript/hygiene/audit-chart-target-revisions.ts`.
 
 **Behind is not unmaintained.** A pure versions-behind metric reports the most dangerous dependency in this tree as the healthiest one, which is exactly what happened with `minio`: it is the only pin that is not behind, and only because upstream archived the repository. So the gap and upstream's publishing record are two separate columns, and a chart nobody has published in over a year reads `DORMANT`, not `CURRENT`.
 
@@ -13,10 +13,10 @@
 | | count |
 |---|---|
 | chart coordinates under `full-ai-cluster/k8s/applications` | 38 |
-| behind upstream | 9 |
+| behind upstream | 10 |
 | …of those, crossing a **major** boundary | 8 |
 | …of those, a `0.x` minor (breaking by semver convention) | 1 |
-| at the newest version and upstream still active | 29 |
+| at the newest version and upstream still active | 28 |
 | **`DORMANT`** — at the newest version because upstream stopped publishing | 0 |
 | upstream silent for over a year (any gap) | 0 |
 | **`UNREACHABLE`** — the refresh could not reach the repository | 0 |
@@ -36,6 +36,7 @@
 | `BEHIND-MAJOR` | `tempo` | `tempo` | `2.3.0` | 2026-08-25 | `3.2.2` | 2026-12-11 | 6 | **MAJOR** | active 16d |
 | `BEHIND-MAJOR` | `redis` | `valkey` | `0.12.0` | 2026-09-02 | `1.1.1` | 2026-12-09 | 4 | **MAJOR** | active 18d |
 | `BEHIND` | `spire` | `spire` | `0.24.2` | 2025-02-27 | `0.31.2` | 2026-12-22 | 22 | minor (0.x) | active 5d |
+| `BEHIND` | `gitlab` | `gitlab` | `10.5.13` | 2026-12-15 | `10.7.0` | 2026-12-17 | 7 | minor | active 10d |
 | `CURRENT` | `alloy` | `alloy` | `1.17.0` | 2026-12-14 | `1.17.0` | 2026-12-14 | 0 | -- | active 13d |
 | `CURRENT` | `arc-controller` | `gha-runner-scale-set-controller` | `0.15.1` | ? | `0.15.1` | ? | 0 | -- | unknown |
 | `CURRENT` | `arc-runner-set` | `gha-runner-scale-set` | `0.15.1` | ? | `0.15.1` | ? | 0 | -- | unknown |
@@ -48,7 +49,6 @@
 | `CURRENT` | `cnpg-barman-cloud` | `plugin-barman-cloud` | `0.9.0` | 2026-11-09 | `0.9.0` | 2026-11-09 | 0 | -- | active 47d |
 | `CURRENT` | `dapr` | `dapr` | `1.19.3` | 2026-12-02 | `1.19.3` | 2026-12-02 | 0 | -- | active 24d |
 | `CURRENT` | `forgejo` | `forgejo` | `17.3.5` | ? | `17.3.5` | ? | 0 | -- | unknown |
-| `CURRENT` | `gitlab` | `gitlab` | `10.7.0` | 2026-12-17 | `10.7.0` | 2026-12-17 | 0 | -- | active 10d |
 | `CURRENT` | `headlamp` | `headlamp` | `0.47.0` | 2026-12-22 | `0.47.0` | 2026-12-22 | 0 | -- | active 5d |
 | `CURRENT` | `keda` | `keda` | `2.21.2` | 2026-12-15 | `2.21.2` | 2026-12-15 | 0 | -- | active 12d |
 | `CURRENT` | `longhorn` | `longhorn` | `1.13.1` | 2026-12-15 | `1.13.1` | 2026-12-15 | 0 | -- | active 12d |

@@ -6468,7 +6468,7 @@
         "postgresql=postgresql@11.9.13"
       ]
     },
-    "https://charts.gitlab.io/|gitlab|10.7.0": {
+    "https://charts.gitlab.io/|gitlab|10.5.13": {
       "literal": {
         "ai-gateway": {
           "affinity": {},
@@ -6484,7 +6484,8 @@
             "enabled": {},
             "maxReplicas": {},
             "minReplicas": {},
-            "targetCPUUtilizationPercentage": {}
+            "targetCPUUtilizationPercentage": {},
+            "targetMemoryUtilizationPercentage": {}
           },
           "backendTLSPolicy": {
             "hostname": {}
@@ -6498,16 +6499,10 @@
           "docsUrl": {},
           "duoWorkflow": {
             "authEnabled": {},
-            "autoscaling": {},
             "cloudConnectorServiceName": {},
             "enabled": {},
             "host": {},
-            "livenessProbe": {},
-            "port": {},
-            "readinessProbe": {},
-            "replicaCount": {},
-            "resources": {},
-            "startupProbe": {}
+            "port": {}
           },
           "duoWorkflowSigningKey": {},
           "duoWorkflowValidationKey": {},
@@ -6614,7 +6609,6 @@
             "threadMonitoringEnabled": {},
             "threadMonitoringInterval": {}
           },
-          "legacyService": {},
           "livenessProbe": {},
           "logging": {
             "file": {},
@@ -7187,10 +7181,8 @@
                   "io/scrape": {}
                 }
               },
-              "extraContainers": {},
               "extraVolumeMounts": {},
               "extraVolumes": {},
-              "initContainers": {},
               "labels": {},
               "nodeSelector": {},
               "securityContext": {
@@ -7274,13 +7266,7 @@
             "name": {}
           },
           "envoy": {
-            "clientTrafficPolicySpec": {
-              "headers": {
-                "host": {
-                  "stripTrailingHostDot": {}
-                }
-              }
-            },
+            "clientTrafficPolicySpec": {},
             "metrics": {
               "envoyGateway": {
                 "serviceMonitor": {}
@@ -7329,7 +7315,6 @@
           "fullnameOverride": {},
           "gitlabUrl": {},
           "hostAliases": {},
-          "hostUsers": {},
           "hostname": {},
           "hpa": {
             "maxReplicas": {},
@@ -7365,9 +7350,6 @@
             },
             "port": {},
             "portName": {},
-            "prometheusAnnotations": {
-              "enabled": {}
-            },
             "serviceMonitor": {
               "annotations": {},
               "enabled": {},
@@ -7417,8 +7399,6 @@
             "configOverride": {},
             "configPath": {},
             "executor": {},
-            "hostUsers": {},
-            "hostUsersOverwriteAllowed": {},
             "jobNamespace": {},
             "locked": {},
             "maximumTimeout": {},
@@ -7495,7 +7475,6 @@
               "enabled": {}
             }
           },
-          "clusterDomain": {},
           "deployment": {
             "podAnnotations": {},
             "podDisruptionBudget": {
@@ -7523,8 +7502,6 @@
             "listen": {
               "port": {}
             },
-            "livenessProbe": {},
-            "readinessProbe": {},
             "replicas": {},
             "resources": {},
             "securityContext": {},
@@ -7546,7 +7523,11 @@
             },
             "updateStrategy": {}
           },
-          "global": {},
+          "global": {
+            "certificates": {
+              "customCAs": {}
+            }
+          },
           "image": {
             "pullPolicy": {}
           },
@@ -7573,8 +7554,6 @@
             "listen": {
               "port": {}
             },
-            "livenessProbe": {},
-            "readinessProbe": {},
             "resources": {},
             "securityContext": {}
           },
@@ -7668,8 +7647,6 @@
             "listen": {
               "port": {}
             },
-            "livenessProbe": {},
-            "readinessProbe": {},
             "resources": {},
             "securityContext": {}
           }
@@ -9071,7 +9048,6 @@
               }
             },
             "cacheSize": {},
-            "clusterName": {},
             "clusterPort": {},
             "initialize": {
               "boundAudiences": {},
@@ -9099,8 +9075,7 @@
                 "maxIdleConnections": {},
                 "maxParallel": {},
                 "skipCreateTable": {},
-                "table": {},
-                "transactionMaxParallel": {}
+                "table": {}
               }
             },
             "telemetry": {
@@ -9228,7 +9203,6 @@
           "secret": {}
         },
         "prometheus": {},
-        "psql": {},
         "redis": {},
         "registry": {
           "affinity": {
@@ -9405,6 +9379,7 @@
             "image": {},
             "ingress": {
               "annotations": {},
+              "apiVersion": {},
               "configureCertmanager": {},
               "enabled": {},
               "path": {},
@@ -9942,14 +9917,7 @@
         "upgradeCheck": {
           "annotations": {},
           "configMapAnnotations": {},
-          "containerSecurityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "drop": {}
-            },
-            "runAsNonRoot": {},
-            "runAsUser": {}
-          },
+          "containerSecurityContext": {},
           "dnsConfig": {},
           "enabled": {},
           "image": {},
@@ -9977,11 +9945,6 @@
         "ai-gateway.aigwValidationKey",
         "ai-gateway.anthropicApiKey",
         "ai-gateway.deploymentAnnotations",
-        "ai-gateway.duoWorkflow.autoscaling",
-        "ai-gateway.duoWorkflow.livenessProbe",
-        "ai-gateway.duoWorkflow.readinessProbe",
-        "ai-gateway.duoWorkflow.resources",
-        "ai-gateway.duoWorkflow.startupProbe",
         "ai-gateway.duoWorkflowSigningKey",
         "ai-gateway.duoWorkflowValidationKey",
         "ai-gateway.extraConfigMapRefs",
@@ -10001,7 +9964,6 @@
         "ai-gateway.ingress.hosts",
         "ai-gateway.ingress.tls",
         "ai-gateway.init.containerSecurityContext",
-        "ai-gateway.legacyService",
         "ai-gateway.livenessProbe",
         "ai-gateway.nodeSelector",
         "ai-gateway.podAnnotations",
@@ -10119,10 +10081,8 @@
         "envoy-gateway.deployment.envoyGateway.strategy",
         "envoy-gateway.deployment.envoyGateway.wasmCacheVolume",
         "envoy-gateway.deployment.pod.affinity",
-        "envoy-gateway.deployment.pod.extraContainers",
         "envoy-gateway.deployment.pod.extraVolumeMounts",
         "envoy-gateway.deployment.pod.extraVolumes",
-        "envoy-gateway.deployment.pod.initContainers",
         "envoy-gateway.deployment.pod.labels",
         "envoy-gateway.deployment.pod.nodeSelector",
         "envoy-gateway.deployment.pod.tolerations",
@@ -10137,6 +10097,7 @@
         "envoy-gateway.hpa.metrics",
         "envoy-gateway.service.annotations",
         "envoy-gateway.topologyInjector.annotations",
+        "gatewayApiResources.envoy.clientTrafficPolicySpec",
         "gatewayApiResources.envoy.metrics.envoyGateway.serviceMonitor",
         "gatewayApiResources.envoy.metrics.envoyProxy.podMonitor",
         "gatewayApiResources.envoy.proxySpec",
@@ -10211,22 +10172,18 @@
         "gitlab-zoekt.deployment.podLabels",
         "gitlab-zoekt.deploymentAnnotations",
         "gitlab-zoekt.extraInitContainers",
-        "gitlab-zoekt.gateway.livenessProbe",
-        "gitlab-zoekt.gateway.readinessProbe",
+        "gitlab-zoekt.gateway.dnsResolver",
         "gitlab-zoekt.gateway.resources",
         "gitlab-zoekt.gateway.securityContext",
         "gitlab-zoekt.gateway.tls.certificate.annotations",
         "gitlab-zoekt.gateway.tls.certificate.dnsNames",
         "gitlab-zoekt.gateway.updateStrategy",
-        "gitlab-zoekt.global",
         "gitlab-zoekt.imagePullSecrets",
         "gitlab-zoekt.indexer.environment",
         "gitlab-zoekt.indexer.internalApi.gitlabUrl",
         "gitlab-zoekt.indexer.internalApi.secretKey",
         "gitlab-zoekt.indexer.internalApi.secretName",
         "gitlab-zoekt.indexer.internalApi.serviceUrl",
-        "gitlab-zoekt.indexer.livenessProbe",
-        "gitlab-zoekt.indexer.readinessProbe",
         "gitlab-zoekt.indexer.resources",
         "gitlab-zoekt.indexer.securityContext",
         "gitlab-zoekt.ingress.annotations",
@@ -10249,8 +10206,6 @@
         "gitlab-zoekt.tolerations",
         "gitlab-zoekt.updateStrategy",
         "gitlab-zoekt.webserver.environment",
-        "gitlab-zoekt.webserver.livenessProbe",
-        "gitlab-zoekt.webserver.readinessProbe",
         "gitlab-zoekt.webserver.resources",
         "gitlab-zoekt.webserver.securityContext",
         "global",
@@ -10615,7 +10570,6 @@
         "privateApi.key",
         "privateApi.secret",
         "prometheus",
-        "psql",
         "registry.affinity.nodeAffinity.values",
         "registry.annotations",
         "registry.common.labels",
@@ -10715,7 +10669,7 @@
         "traefik.volumes",
         "upgradeCheck.annotations",
         "upgradeCheck.configMapAnnotations",
-        "upgradeCheck.containerSecurityContext.capabilities.drop",
+        "upgradeCheck.containerSecurityContext",
         "upgradeCheck.dnsConfig",
         "upgradeCheck.image",
         "upgradeCheck.nodeSelector",
@@ -10735,37 +10689,37 @@
         "traefik.ports"
       ],
       "charts": [
-        "<root>=gitlab@10.7.0",
+        "<root>=gitlab@10.5.13",
         "ai-gateway.grpc-tls-proxy=grpc-tls-proxy@0.1.1",
-        "ai-gateway=ai-gateway@0.16.1",
+        "ai-gateway=ai-gateway@0.15.3",
         "certmanager-issuer=certmanager-issuer@0.5.2",
         "certmanager=cert-manager@v1.21.3",
         "envoy-gateway.crds=crds@0.0.0",
-        "envoy-gateway=gateway-helm@1.10.1",
-        "gitlab-runner=gitlab-runner@0.95.2",
-        "gitlab-zoekt=gitlab-zoekt@4.2.1",
-        "gitlab.geo-logcursor=geo-logcursor@10.7.0",
-        "gitlab.gitaly=gitaly@10.7.0",
-        "gitlab.gitlab-exporter=gitlab-exporter@10.7.0",
-        "gitlab.gitlab-pages=gitlab-pages@10.7.0",
-        "gitlab.gitlab-shell=gitlab-shell@10.7.0",
-        "gitlab.kas=kas@10.7.0",
-        "gitlab.mailroom=mailroom@10.7.0",
-        "gitlab.migrations=migrations@10.7.0",
-        "gitlab.praefect=praefect@10.7.0",
-        "gitlab.sidekiq=sidekiq@10.7.0",
-        "gitlab.toolbox=toolbox@10.7.0",
-        "gitlab.webservice=webservice@10.7.0",
+        "envoy-gateway=gateway-helm@1.9.3",
+        "gitlab-runner=gitlab-runner@0.94.3",
+        "gitlab-zoekt=gitlab-zoekt@4.1.0",
+        "gitlab.geo-logcursor=geo-logcursor@10.5.13",
+        "gitlab.gitaly=gitaly@10.5.13",
+        "gitlab.gitlab-exporter=gitlab-exporter@10.5.13",
+        "gitlab.gitlab-pages=gitlab-pages@10.5.13",
+        "gitlab.gitlab-shell=gitlab-shell@10.5.13",
+        "gitlab.kas=kas@10.5.13",
+        "gitlab.mailroom=mailroom@10.5.13",
+        "gitlab.migrations=migrations@10.5.13",
+        "gitlab.praefect=praefect@10.5.13",
+        "gitlab.sidekiq=sidekiq@10.5.13",
+        "gitlab.toolbox=toolbox@10.5.13",
+        "gitlab.webservice=webservice@10.5.13",
         "gitlab=gitlab@0.1.0",
         "haproxy=kubernetes-ingress@1.39.4",
         "nginx-ingress-geo=nginx-ingress@4.15.1",
         "nginx-ingress=nginx-ingress@4.15.1",
-        "openbao=openbao@1.2.5",
-        "prometheus.alertmanager=alertmanager@2.5.3",
-        "prometheus.kube-state-metrics=kube-state-metrics@9.2.0",
-        "prometheus.prometheus-node-exporter=prometheus-node-exporter@6.0.0",
-        "prometheus.prometheus-pushgateway=prometheus-pushgateway@3.11.2",
-        "prometheus=prometheus@31.2.0",
+        "openbao=openbao@0.20.4",
+        "prometheus.alertmanager=alertmanager@1.43.3",
+        "prometheus.kube-state-metrics=kube-state-metrics@8.5.0",
+        "prometheus.prometheus-node-exporter=prometheus-node-exporter@4.57.0",
+        "prometheus.prometheus-pushgateway=prometheus-pushgateway@3.8.0",
+        "prometheus=prometheus@29.31.1",
         "registry=registry@0.7.1",
         "traefik=traefik@10.19.4"
       ]
@@ -37059,9 +37013,9 @@
     {
       "appId": "full-ai-cluster/gitlab",
       "chart": "gitlab",
-      "targetRevision": "10.7.0",
+      "targetRevision": "10.5.13",
       "repoURL": "https://charts.gitlab.io/",
-      "chartKey": "https://charts.gitlab.io/|gitlab|10.7.0"
+      "chartKey": "https://charts.gitlab.io/|gitlab|10.5.13"
     },
     {
       "appId": "full-ai-cluster/hat-system",
