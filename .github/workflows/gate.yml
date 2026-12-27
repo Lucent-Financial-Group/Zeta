@@ -161,9 +161,9 @@ jobs:
           # `build-and-test`; read it before changing either this matrix
           # or that flag.
           if [ "${GH_EVENT}" = "pull_request" ] || [ "${GH_EVENT}" = "merge_group" ]; then
-            echo 'os=["ubuntu-24.04","ubuntu-24.04-arm","macos-26"]' >> "$GITHUB_OUTPUT"
+            echo 'os=["ubuntu-24.04","ubuntu-24.04-arm","xcode-27"]' >> "$GITHUB_OUTPUT"
           else
-            echo 'os=["ubuntu-24.04","ubuntu-24.04-arm","macos-26","windows-2025","windows-11-arm"]' >> "$GITHUB_OUTPUT"
+            echo 'os=["ubuntu-24.04","ubuntu-24.04-arm","xcode-27","windows-2025","windows-11-arm"]' >> "$GITHUB_OUTPUT"
           fi
         env:
           GH_EVENT: ${{ github.event_name }}
