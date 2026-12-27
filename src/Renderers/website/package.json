@@ -92,7 +92,11 @@
   "pnpm": {
     "overrides": {
       "tailwindcss>nanoid": "3.3.7",
-      "qs": "6.16.0"
+      "es-toolkit": "1.54.0",
+      "parse5": "8.1.1",
+      "postcss-selector-parser": "7.2.1",
+      "qs": "6.17.2",
+      "axios": "1.23.0"
     }
   }
 }
