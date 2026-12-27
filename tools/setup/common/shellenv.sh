@@ -26,7 +26,7 @@ mkdir -p "$ZETA_ENV_DIR"
   echo
   echo "# Guard against BASH_ENV/ENV re-entrancy when subshells inside brew shellenv"
   echo "# or mise activate/hook-env inherit BASH_ENV under CI (mise 2026.12+)."
-  echo 'if [ -n "${_ZETA_SHELLENV_LOADING:-}" ]; then return 0 2>/dev/null || exit 0; fi'
+  echo "if [ -n \"\${_ZETA_SHELLENV_LOADING:-}\" ]; then return 0 2>/dev/null || exit 0; fi"
   echo "export _ZETA_SHELLENV_LOADING=1"
 
   if command -v brew >/dev/null 2>&1; then
