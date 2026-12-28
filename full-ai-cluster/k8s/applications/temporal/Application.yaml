@@ -29,8 +29,8 @@
 # `existingSecret: temporal-postgres-app` for BOTH stores. CNPG generates that
 # Secret from the Cluster's `bootstrap.initdb` (owner `temporal`) and sets the
 # SAME password on the role, so the value the pods read and the value the database
-# checks cannot diverge. The chart reads key `password` (explicit `secretKey:
-# password` below; 1.10.0 `_helpers.tpl` reads `secretKey`, default `password`). The former first-boot seeding Job for `temporal-{default,visibility}-store`
+# checks cannot diverge. The chart reads key `password` (1.10.0
+# `_password-env.yaml`: `key: {{ default "password" $store.config.secretKey }}`). The former first-boot seeding Job for `temporal-{default,visibility}-store`
 # is removed — it minted a password no database role ever carried. Checked by
 # `src/Core.TypeScript/cluster/temporal-datastore.test.ts`.
 #
@@ -124,7 +124,6 @@ spec:
                     # CREDENTIALS note in the header). The chart creates no Secret
                     # when `existingSecret` is set (server-secret.yaml guards on it).
                     existingSecret: temporal-postgres-app
-                    secretKey: password
                     # sslmode=require — see the TLS note in the header.
                     tls:
                       enabled: true
@@ -145,7 +144,6 @@ spec:
                     connectProtocol: tcp
                     user: temporal
                     existingSecret: temporal-postgres-app
-                    secretKey: password
                     tls:
                       enabled: true
                       enableHostVerification: false
