@@ -9,6 +9,7 @@ normal refusals never authorize a replacement session or a budget refund.
 from __future__ import annotations
 
 import hashlib
+import importlib
 import json
 import math
 import os
@@ -1496,6 +1497,8 @@ def _sources(
     modules: list[tuple[str, str | None, str | None]] = []
     failure: Failure | None = None
     try:
+        if "zeta_interp.mixed_message_epoch_controls" not in sys.modules:
+            importlib.import_module("zeta_interp.mixed_message_epoch_controls")
         for stem in MODULE_STEMS:
             name = "zeta_interp" if stem == "__init__" else "zeta_interp." + stem
             module = sys.modules.get(name)
