@@ -22,6 +22,7 @@ from zeta_interp.rendered_catch_replay import (
     exact,
     parse,
     replay,
+    source_manifest,
     source_receipt,
     write_new,
 )
@@ -203,9 +204,9 @@ def test_own_commit_must_contain_the_claimed_source_bytes(monkeypatch):
             b"b" * 40 if args == ("rev-parse", "HEAD") else b"different committed bytes"
         )
 
-    monkeypatch.setattr(module, "git", fake_git)
+    monkeypatch.setattr("zeta_interp.rendered_catch_replay.git", fake_git)
     with pytest.raises(ValueError, match="HEAD differs"):
-        module.source_manifest(ROOT, ["native.json", "cost.json", "replay.json"])
+        source_manifest(ROOT, ["native.json", "cost.json", "replay.json"])
 
 
 @pytest.mark.parametrize("raw", [b'{"x":1,"x":2}', b'{"x":NaN}', b'{"x":Infinity}'])
